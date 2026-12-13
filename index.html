@@ -47,11 +47,43 @@ button{font:inherit;cursor:pointer;color:inherit}
 .wrap{max-width:1280px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 [hidden]{display:none!important}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border:0;background:var(--rojo);color:#fff;font:700 16px Archivo,sans-serif;text-decoration:none;transition:background .15s}
-.btn:hover{background:var(--rojo2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border:0;background:var(--rojo);color:#fff;font:700 16px Archivo,sans-serif;text-decoration:none;}
 .link{color:var(--lima);font-weight:700;text-decoration:underline;text-underline-offset:6px}
 .ico{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+/* ===== Interacción: hover, toque y confirmaciones ===== */
+a,button{-webkit-tap-highlight-color:transparent}
+.btn,.pedir,.add,.barra button,.enviar{transition:background .15s,transform .12s,box-shadow .15s}
+.btn:hover,.pedir:hover,.add:hover,.barra button:hover{background:#EE3B32;box-shadow:0 6px 18px rgba(217,43,43,.4);transform:translateY(-1px)}
+.btn:active,.pedir:active,.add:active,.barra button:active{background:var(--rojo2);box-shadow:none;transform:translateY(0) scale(.96)}
+.enviar:hover{background:#A2DB52;box-shadow:0 6px 18px rgba(140,198,63,.35);transform:translateY(-1px)}
+.enviar:active{transform:scale(.97);box-shadow:none}
+.link{transition:color .15s,text-decoration-color .15s}
+.link:hover{color:var(--crema);text-decoration-thickness:2px}
+.hero .link:hover{color:var(--lima)}
+.top nav a{transition:color .15s}
+.cat{transition:color .15s,transform .15s}
+@media (hover:hover){.cats .cat:hover{transform:translateX(4px)}}
+.cat:active{transform:scale(.95)}
+.qty button{transition:background .12s,color .12s}
+.qty button:hover{background:rgba(255,255,255,.08)}
+.qty button:active{background:rgba(255,255,255,.16)}
+.sigue button,.vaciar,.x,.burger,.modo button,.cambiar{transition:color .15s,background .15s,opacity .15s}
+.sigue button:hover{color:var(--crema)}
+.vaciar:hover{color:var(--crema)}
+.x:hover,.burger:hover{opacity:.7}
+.modo button:hover{color:var(--crema)}
+.cambiar:active{background:#4A2412}
+@keyframes pop{0%{transform:scale(.7);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes salto{0%,100%{transform:translateY(0)}35%{transform:translateY(-8px)}65%{transform:translateY(2px)}}
+@keyframes sube{from{transform:translateY(110%)}to{transform:translateY(0)}}
+@keyframes aviso{0%{opacity:0;transform:translate(-50%,10px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-6px)}}
+.pop{animation:pop .28s ease-out}
+.barra.entra{animation:sube .3s ease-out}
+.barra.salta button{animation:salto .45s ease-out}
+.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));z-index:45;display:flex;align-items:center;gap:10px;max-width:calc(100% - 32px);padding:12px 18px;background:var(--negro);color:var(--crema);font:600 15px Archivo,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5);pointer-events:none;animation:aviso 1.8s ease forwards}
+.toast svg{color:var(--lima);flex:none}
+.toast span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -70,7 +102,6 @@ button{font:inherit;cursor:pointer;color:inherit}
 .marca small{display:block;font:600 10px Archivo,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--caramelo);margin-top:3px}
 .der{justify-self:end;display:flex;align-items:center;gap:6px}
 .pedir{display:inline-flex;align-items:center;height:44px;padding:0 24px;background:var(--rojo);color:#fff;font:700 14px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
-.pedir:hover{background:var(--rojo2)}
 .burger{display:none;width:44px;height:44px;border:0;background:none;color:var(--crema);place-items:center;padding:0;margin-right:-8px}
 .movil{display:none}
 @media (max-width:760px){
@@ -154,7 +185,6 @@ button{font:inherit;cursor:pointer;color:inherit}
 .it .der2{display:flex;align-items:center;gap:14px}
 .precio{font:800 23px var(--display);color:var(--caramelo);font-variant-numeric:tabular-nums;white-space:nowrap}
 .add{height:40px;padding:0 14px;border:0;background:var(--rojo);color:#fff;font:700 14px Archivo,sans-serif}
-.add:hover{background:var(--rojo2)}
 .qty{display:flex;align-items:center;background:var(--madera)}
 .qty button{width:40px;height:40px;border:0;background:none;color:var(--crema);font:600 22px Archivo,sans-serif}
 .qty button:hover{color:var(--lima)}
@@ -319,7 +349,6 @@ button{font:inherit;cursor:pointer;color:inherit}
 <style>
 .barra{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:12px 12px calc(12px + env(safe-area-inset-bottom));pointer-events:none}
 .barra button{pointer-events:auto;width:100%;max-width:520px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px;padding:0 20px;border:0;background:var(--rojo);color:#fff;font:700 15px Archivo,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.45)}
-.barra button:hover{background:var(--rojo2)}
 .barra b{font:800 24px var(--display);font-variant-numeric:tabular-nums}
 .hoja{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(10,6,3,.72)}
 .hoja .caja{position:relative;width:100%;max-width:520px;max-height:min(90vh,860px);overflow:auto;background:#1E110A;padding:26px 24px 24px;display:flex;flex-direction:column}
@@ -344,7 +373,6 @@ button{font:inherit;cursor:pointer;color:inherit}
 .campo input.falta{background:#4A2A10}
 .campo .aviso{font-size:13px;font-weight:500;color:var(--ambar)}
 .enviar{margin-top:20px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;background:var(--lima);color:var(--negro);font:700 17px Archivo,sans-serif;text-decoration:none}
-.enviar:hover{background:#9BD44C}
 .nota{margin:12px 0 0;text-align:center;font-size:13px;line-height:1.45;color:#B89B7A}
 @media (max-width:640px){
   .hoja{align-items:flex-end;padding:0}
@@ -492,11 +520,30 @@ $('#q').addEventListener('input', pintar);
 $('#qx').addEventListener('click', () => { $('#q').value = ''; pintar(); $('#q').focus(); });
 
 /* Carrito */
+let toastT;
+function avisar(txt) {
+  document.querySelector('.toast')?.remove();
+  const t = document.createElement('div');
+  t.className = 'toast'; t.setAttribute('role', 'status');
+  t.innerHTML = '<svg class="ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span></span>';
+  t.querySelector('span').textContent = txt;
+  document.body.appendChild(t);
+  clearTimeout(toastT); toastT = setTimeout(() => t.remove(), 1900);
+}
 function cambiar(id, d) {
+  const antes = Object.keys(cart).length;
   cart[id] = Math.max(0, (cart[id] || 0) + d);
   if (!cart[id]) delete cart[id];
-  document.querySelectorAll(`[data-c="${id}"]`).forEach(el => el.innerHTML = control(id));
+  document.querySelectorAll(`[data-c="${id}"]`).forEach(el => { el.innerHTML = control(id); el.firstElementChild?.classList.add('pop'); });
   dibujar();
+  if (d > 0) {
+    const barra = $('#barra');
+    if (!barra.hidden) {
+      barra.classList.remove('entra', 'salta'); void barra.offsetWidth;
+      barra.classList.add(antes === 0 ? 'entra' : 'salta');
+    }
+    if ($('#hoja').hidden) avisar(`${P[id].t} agregado al pedido`);
+  }
 }
 function dibujar() {
   const ids = Object.keys(cart);
