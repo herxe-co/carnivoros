@@ -1,0 +1,20 @@
+# Carnívoros Restaurante Grill — página web
+
+Sitio estático: `index.html`, `privacidad.html` y la carpeta `assets/`. Funciona en GitHub Pages sin configuración extra.
+
+## Antes de publicar
+- [ ] Confirmar con Jairo el número que recibe los pedidos. Hoy es el 300 352 1553 (`const WA` en `index.html` y el botón "Escribir por WhatsApp").
+- [ ] Completar en `privacidad.html`: nombre o razón social, cédula o NIT, y correo electrónico (buscar los textos entre corchetes).
+- [ ] Revisar que los precios de la carta sigan vigentes.
+
+## Cambios frecuentes
+- **Carta:** objeto `M` en el script de `index.html`. Cada plato es `['Nombre', precio, 'descripción']`.
+- **Horario:** función `estado()` del script y bloque "Horario" de la sección Visítanos.
+- **Fotos:** reemplazar los archivos de `assets/` con el mismo nombre.
+
+## Pendiente con el cliente
+- Puntos móviles (Punto de las patillas y Punto del mercado): dirección, horario y si siguen activos.
+- Fotos de platos y foto original de Jairo y su esposa.
+- Dominio propio.
+
+Diseño y desarrollo: HERXE · Iván Vergara

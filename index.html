@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carnívoros Restaurante Grill · Cereté, Córdoba</title>
+<meta name="description" content="Carnívoros Restaurante Grill en el Barrio Venus de Cereté, Córdoba. Asados, especiales, picadas, cazuelas, pastas y más. Pide a domicilio por WhatsApp.">
+<meta name="theme-color" content="#3A1C0E">
+<link rel="icon" type="image/png" href="assets/icono.png">
+<link rel="apple-touch-icon" href="assets/icono.png">
+<meta property="og:type" content="restaurant">
+<meta property="og:title" content="Carnívoros Restaurante Grill · Cereté">
+<meta property="og:description" content="Mira la carta y pide a domicilio por WhatsApp.">
+<meta property="og:image" content="assets/compartir.jpg">
+<meta property="og:locale" content="es_CO">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;800&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Carnívoros Restaurante Grill","servesCuisine":"Parrilla","telephone":"+57 300 352 1553","address":{"@type":"PostalAddress","streetAddress":"Barrio Venus, al lado del Colegio Dolores Garrido","addressLocality":"Cereté","addressRegion":"Córdoba","addressCountry":"CO"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"11:30","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"11:30","closes":"22:00"}],"sameAs":["https://www.instagram.com/carnivoros_restaurantegrill/"]}
+</script>
+<style>
+/* ===== Base ===== */
+:root{
+  --madera:#3A1C0E; --oscuro:#24140B; --negro:#1A0F09;
+  --crema:#F4E7D3; --crema2:#E0CBAE; --suave:#C4A784; --caramelo:#E3B78A;
+  --rojo:#D92B2B; --rojo2:#B81D1D; --lima:#8CC63F; --ambar:#F5B759;
+  --panel:rgba(26,15,9,.84);
+  --hdr:76px;
+  --display:'Big Shoulders Stencil Display','Arial Narrow',sans-serif;
+}
+@media (max-width:760px){:root{--hdr:62px}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr) + 12px)}
+body{margin:0;background:var(--oscuro);color:var(--crema);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:.95;margin:0}
+a{color:var(--caramelo)}
+img{max-width:100%}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--lima);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border:0;background:var(--rojo);color:#fff;font:700 16px Archivo,sans-serif;text-decoration:none;transition:background .15s}
+.btn:hover{background:var(--rojo2)}
+.link{color:var(--lima);font-weight:700;text-decoration:underline;text-underline-offset:6px}
+.ico{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ===== Barra superior ===== -->
+<style>
+.top{position:sticky;top:0;z-index:30;background:var(--madera);border-bottom:1px solid #4E2814}
+.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:var(--hdr)}
+.top nav.d{display:flex;gap:32px}
+.top nav a{font:600 14px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--crema);text-decoration:none}
+.top nav a:hover{color:var(--caramelo)}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--crema)}
+.marca img{height:54px;width:auto}
+.marca b{display:block;font:800 28px/1 var(--display);text-transform:uppercase}
+.marca small{display:block;font:600 10px Archivo,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--caramelo);margin-top:3px}
+.der{justify-self:end;display:flex;align-items:center;gap:6px}
+.pedir{display:inline-flex;align-items:center;height:44px;padding:0 24px;background:var(--rojo);color:#fff;font:700 14px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+.pedir:hover{background:var(--rojo2)}
+.burger{display:none;width:44px;height:44px;border:0;background:none;color:var(--crema);place-items:center;padding:0;margin-right:-8px}
+.movil{display:none}
+@media (max-width:760px){
+  .top .wrap{grid-template-columns:1fr auto}
+  .top nav.d,.marca small{display:none}
+  .marca img{height:40px}.marca b{font-size:23px}
+  .pedir{height:38px;padding:0 14px;font-size:13px}
+  .burger{display:grid}
+  .movil.abierto{display:block;background:var(--madera);border-top:1px solid #4E2814}
+  .movil a{display:block;padding:16px clamp(16px,3vw,32px);font:800 26px var(--display);text-transform:uppercase;color:var(--crema);text-decoration:none}
+}
+</style>
+<header class="top">
+  <div class="wrap">
+    <nav class="d" aria-label="Secciones"><a href="#carta">Carta</a><a href="#historia">Historia</a><a href="#ubicacion">Ubicación</a></nav>
+    <a class="marca" href="#inicio"><img src="assets/logo.webp" alt="" width="42" height="54"><span><b>Carnívoros</b><small>Restaurante grill</small></span></a>
+    <div class="der">
+      <a class="pedir" href="#carta">Pedir</a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="movil" aria-label="Abrir menú"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </div>
+  <nav class="movil" id="movil" aria-label="Secciones"><a href="#carta">Carta</a><a href="#historia">Historia</a><a href="#ubicacion">Ubicación</a></nav>
+</header>
+
+<!-- ===== Portada ===== -->
+<style>
+.hero{position:relative;min-height:calc(100svh - var(--hdr));display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden;padding:56px 0 72px}
+.hero::after{content:"";position:absolute;inset:0;background:rgba(18,10,6,.62);z-index:1}
+.hero .wrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.hero .sello{width:clamp(210px,24vw,300px);height:auto}
+.lugar{margin:26px 0 34px;font:600 15px Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#E9D8C0}
+.acciones{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 32px}
+.hero .link{color:#fff}
+.estado{margin:30px 0 0;font-size:15px;color:#E6DACB}
+.estado strong{font:800 18px var(--display);letter-spacing:.06em;text-transform:uppercase;margin-right:8px}
+.estado .si{color:var(--lima)}.estado .no{color:#FF8A7A}
+@media (max-width:520px){.lugar{font-size:13px;letter-spacing:.1em}.acciones{flex-direction:column;width:100%;gap:22px}.hero .btn{width:100%;max-width:320px}}
+</style>
+<section class="hero" id="inicio">
+  <img class="fondo" src="assets/salon.webp" alt="" fetchpriority="high">
+  <div class="wrap">
+    <h1 class="sr">Carnívoros Restaurante Grill</h1>
+    <img class="sello" src="assets/logo.webp" alt="Logo de Carnívoros: un cavernícola asando sobre un chorizo gigante" width="300" height="381">
+    <p class="lugar">Barrio Venus, Cereté, Córdoba</p>
+    <div class="acciones"><a class="btn" href="#carta">Ver la carta y pedir</a><a class="link" href="#ubicacion">Cómo llegar</a></div>
+    <p class="estado" role="status"><strong id="est"></strong><span id="st">Todos los días desde las 11:30 a.m.</span></p>
+  </div>
+</section>
+
+<!-- ===== Carta ===== -->
+<style>
+#carta{position:relative;overflow:hidden}
+#carta .wrap{position:relative;z-index:1;padding-top:clamp(64px,8vw,104px);padding-bottom:clamp(56px,8vw,104px)}
+.ctit{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.ctit h2{font-size:clamp(60px,7vw,88px)}
+.ctit p{margin:14px 0 0;font-size:17px;color:var(--crema2)}
+.buscar{display:flex;flex-direction:column;gap:8px;width:min(100%,380px);font-size:13px;font-weight:600;color:var(--crema2)}
+.buscar span{display:flex;align-items:center;gap:10px;height:52px;padding:0 8px 0 16px;background:rgba(58,28,14,.9)}
+.buscar input{flex:1;height:100%;border:0;background:transparent;font:16px Archivo,sans-serif;color:var(--crema);outline:none}
+.buscar input::placeholder{color:#A88E70}
+.buscar input::-webkit-search-cancel-button{display:none}
+.buscar button{width:40px;height:40px;border:0;background:none;color:var(--crema2);font-size:22px}
+.cuerpo{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;margin-top:48px;align-items:start}
+.cats{background:var(--panel);padding:28px 24px;position:sticky;top:calc(var(--hdr) + 16px)}
+.grp p{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--suave)}
+.grp+.grp{margin-top:18px}
+.cat{width:100%;display:flex;align-items:center;gap:12px;min-height:44px;padding:0;border:0;background:none;color:var(--crema2);font:500 16px Archivo,sans-serif;text-align:left}
+.cat:hover{color:var(--crema)}
+.cat[aria-pressed=true]{color:var(--lima);font-weight:700}
+.panel{background:var(--panel);padding:40px 44px 36px}
+.phead{display:flex;align-items:center;gap:16px}
+.phead svg{color:var(--lima);flex:none}
+.phead h3{font-size:clamp(40px,4.5vw,52px)}
+.phead span{margin-left:auto;font-size:14px;color:var(--suave);white-space:nowrap}
+.pnota{margin:10px 0 14px;font-size:15px;font-style:italic;color:var(--suave)}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 48px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:14px 0}
+.it b{display:block;font-size:17px}
+.it small{display:block;margin-top:3px;font-size:14px;line-height:1.45;color:var(--suave)}
+.it em{display:block;margin-top:2px;font-style:normal;font-size:12px;font-weight:600;color:var(--lima)}
+.it .der2{display:flex;align-items:center;gap:14px}
+.precio{font:800 23px var(--display);color:var(--caramelo);font-variant-numeric:tabular-nums;white-space:nowrap}
+.add{height:40px;padding:0 14px;border:0;background:var(--rojo);color:#fff;font:700 14px Archivo,sans-serif}
+.add:hover{background:var(--rojo2)}
+.qty{display:flex;align-items:center;background:var(--madera)}
+.qty button{width:40px;height:40px;border:0;background:none;color:var(--crema);font:600 22px Archivo,sans-serif}
+.qty button:hover{color:var(--lima)}
+.qty b{min-width:22px;text-align:center;font-size:16px;font-variant-numeric:tabular-nums}
+.legal{margin:24px 0 0;font-size:13px;color:var(--suave)}
+.vacio{padding:32px 0;color:var(--crema2)}
+@media (max-width:1100px){.items{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){
+  #carta .wrap{text-align:center}
+  .ctit{flex-direction:column;align-items:stretch}
+  .ctit p{max-width:320px;margin-inline:auto}
+  .buscar{width:100%}
+  .cuerpo{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px}
+  .cats{position:static;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 0;padding:18px 8px}
+  .grp{display:contents}.grp p{display:none}
+  .cat{flex-direction:column;justify-content:center;gap:6px;min-height:68px;padding:6px 2px;font-size:12px;text-align:center}
+  .cat svg{width:26px;height:26px}
+  .panel{padding:32px 18px 20px;scroll-margin-top:calc(var(--hdr) + 12px)}
+  .phead{flex-direction:column;gap:10px}
+  .phead span{margin:0}
+  .it{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:10px}
+  .it small{max-width:300px;margin-inline:auto}
+  .add,.qty button{height:44px}.add{padding:0 20px;font-size:15px}
+}
+</style>
+<section id="carta">
+  <img class="fondo" src="assets/carta-fondo.webp" alt="" loading="lazy">
+  <div class="wrap">
+    <div class="ctit">
+      <div><h2>La carta</h2><p>Escoge una categoría, agrega lo que quieras y envía el pedido por WhatsApp.</p></div>
+      <label class="buscar">Buscar en toda la carta
+        <span><svg class="ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--caramelo)"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="q" type="search" placeholder="Lomo, camarón, limonada…" autocomplete="off"><button id="qx" type="button" aria-label="Limpiar búsqueda" hidden>×</button></span>
+      </label>
+    </div>
+    <div class="cuerpo">
+      <nav class="cats" id="cats" aria-label="Categorías de la carta"></nav>
+      <div class="panel" id="panel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Nuestra historia ===== -->
+<style>
+#historia{position:relative;overflow:hidden;background:var(--madera)}
+#historia .fondo{filter:none}
+.hist{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:64px;align-items:center;padding-top:96px;padding-bottom:96px}
+.hist .logo{width:84px;height:auto;margin-bottom:20px}
+.hist h2{font-size:clamp(50px,5.5vw,72px);margin-bottom:24px}
+.hist p{max-width:560px;margin:0 0 18px;font-size:19px;line-height:1.6;color:#EBDDC8}
+.hist p+.link{display:inline-block;margin-top:12px}
+.hist .foto{height:640px;width:auto;display:block;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+@media (max-width:900px){
+  #historia{background:var(--madera)}
+  #historia .fondo{display:none}
+  .hist{display:flex;flex-direction:column;padding:0 0 40px;text-align:center}
+  .hist .foto{order:-1;width:calc(100% + 2*clamp(16px,3vw,32px));max-width:none;margin:0 calc(-1*clamp(16px,3vw,32px));height:460px;object-fit:cover;object-position:center 55%;box-shadow:none}
+  .hist .texto{position:relative;margin:-48px 0 0;background:var(--panel);padding:40px 22px 44px}
+  .hist .logo{width:72px}
+  .hist p{font-size:17px;margin-inline:auto}
+}
+</style>
+<section id="historia">
+  <img class="fondo" src="assets/historia-fondo.webp" alt="" loading="lazy">
+  <div class="wrap hist">
+    <div class="texto">
+      <img class="logo" src="assets/logo.webp" alt="" loading="lazy">
+      <h2>Nuestra historia</h2>
+      <p>Carnívoros nació en 2017, en un momento muy difícil para nuestra familia. Jairo y su esposa necesitaban salir adelante y empezaron juntos, vendiendo postres hechos en casa.</p>
+      <p>Con trabajo y constancia ese emprendimiento creció hasta ser el restaurante que hoy te recibe en el Barrio Venus, y los carritos que llevan nuestra comida a otras zonas de Cereté.</p>
+      <a class="link" href="https://www.instagram.com/reels/Cg1yP5sgbV3/" target="_blank" rel="noopener">Ver el video en Instagram</a>
+    </div>
+    <img class="foto" src="assets/historia.webp" alt="Jairo y su esposa, dueños de Carnívoros, en el salón del restaurante" loading="lazy" width="435" height="640">
+  </div>
+</section>
+
+<!-- ===== Visítanos ===== -->
+<style>
+#ubicacion{position:relative;overflow:hidden;text-align:center}
+#ubicacion .wrap{position:relative;z-index:1;padding-top:clamp(64px,8vw,112px);padding-bottom:clamp(64px,8vw,112px)}
+#ubicacion h2{font-size:clamp(60px,7vw,88px)}
+.sub{margin:16px auto 56px;max-width:520px;font-size:18px;color:var(--crema2)}
+.bloques{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.bloque{background:var(--panel);padding:44px 32px;display:flex;flex-direction:column;align-items:center}
+.bloque svg{color:var(--lima)}
+.bloque h3{margin:18px 0 16px;font-size:32px;color:var(--caramelo)}
+.bloque p{margin:0}
+.bloque .et{font-size:14px;color:var(--suave)}
+.bloque .dato{font-size:19px;font-weight:600;margin:2px 0 16px}
+.bloque .txt{font-size:18px;line-height:1.5;margin-bottom:22px}
+.bloque .link,.bloque .btn{margin-top:auto}
+@media (max-width:900px){.bloques{grid-template-columns:minmax(0,1fr);gap:16px}.sub{margin-bottom:32px;font-size:16px}.bloque{padding:36px 20px}.bloque .btn{align-self:stretch}}
+</style>
+<section id="ubicacion">
+  <img class="fondo" src="assets/visitanos-fondo.webp" alt="" loading="lazy">
+  <div class="wrap">
+    <h2>Visítanos</h2>
+    <p class="sub">Te esperamos en el Barrio Venus, o te llevamos el pedido a la casa.</p>
+    <div class="bloques">
+      <div class="bloque">
+        <svg class="ico" width="44" height="44" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M16 9v7l5 3"/></svg>
+        <h3>Horario</h3>
+        <p class="et">Lunes a viernes</p><p class="dato">11:30 a.m. – 9:00 p.m.</p>
+        <p class="et">Sábados y domingos</p><p class="dato" style="margin-bottom:0">11:30 a.m. – 10:00 p.m.</p>
+      </div>
+      <div class="bloque">
+        <svg class="ico" width="44" height="44" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29s-9-8.5-9-15a9 9 0 0 1 18 0c0 6.5-9 15-9 15z"/><circle cx="16" cy="14" r="3.5"/></svg>
+        <h3>Dónde estamos</h3>
+        <p class="txt">Barrio Venus, al lado del Colegio Dolores Garrido, cerca a la Iglesia La Milagrosa. Cereté, Córdoba.</p>
+        <a class="link" href="https://www.google.com/maps/place/?q=place_id:ChIJXfyvDToqWo4RZoOmIF4aW6s" target="_blank" rel="noopener">Abrir en Google Maps</a>
+      </div>
+      <div class="bloque">
+        <svg class="ico" width="44" height="44" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27l1.8-5.4A11 11 0 1 1 11 25.6L5 27z"/></svg>
+        <h3>Domicilios</h3>
+        <p class="et">WhatsApp y llamadas</p><p class="dato" style="margin-bottom:24px">300 352 1553</p>
+        <a class="btn" href="https://wa.me/573003521553" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Pie ===== -->
+<style>
+.pie{background:var(--negro);color:#CDB79A;padding-bottom:96px}
+.pie .uno{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-top:56px;padding-bottom:32px}
+.pie .id{display:flex;align-items:center;gap:16px}
+.pie .id img{height:72px;width:auto}
+.pie strong{display:block;font:800 40px/1 var(--display);text-transform:uppercase;color:var(--crema)}
+.pie p{margin:6px 0 0;font-size:14px}
+.pie .dos{display:flex;justify-content:flex-end;font-size:13px;color:#A88E70;padding-bottom:24px}
+.pie .dos a{color:#CDB79A}
+@media (max-width:760px){.pie{text-align:center}.pie .uno{flex-direction:column;align-items:center}.pie .id{flex-direction:column;gap:12px}.pie .dos{justify-content:center}}
+</style>
+<footer class="pie">
+  <div class="wrap uno">
+    <div class="id">
+      <img src="assets/logo.webp" alt="" loading="lazy">
+      <div><strong>Carnívoros</strong><p>Restaurante grill, Cereté, Córdoba · Instagram <a href="https://www.instagram.com/carnivoros_restaurantegrill/" target="_blank" rel="noopener">@carnivoros_restaurantegrill</a></p></div>
+    </div>
+    <a href="privacidad.html" style="font-size:14px;min-height:40px;display:inline-flex;align-items:center">Política de tratamiento de datos</a>
+  </div>
+  <div class="wrap dos"><p style="margin:0">Diseño y desarrollo: <a href="https://herxe-co.github.io" target="_blank" rel="noopener">HERXE</a> · Iván Vergara</p></div>
+</footer>
+
+<!-- ===== Carrito ===== -->
+<style>
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:12px 12px calc(12px + env(safe-area-inset-bottom));pointer-events:none}
+.barra button{pointer-events:auto;width:100%;max-width:520px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px;padding:0 20px;border:0;background:var(--rojo);color:#fff;font:700 15px Archivo,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.barra button:hover{background:var(--rojo2)}
+.barra b{font:800 24px var(--display);font-variant-numeric:tabular-nums}
+.hoja{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(10,6,3,.72)}
+.hoja .caja{position:relative;width:100%;max-width:520px;max-height:min(90vh,860px);overflow:auto;background:#1E110A;padding:26px 24px 24px;display:flex;flex-direction:column}
+.manija{display:none}
+.hcab{display:flex;align-items:center;justify-content:space-between}
+.hcab h2{font-size:38px}
+.x{width:44px;height:44px;margin-right:-10px;border:0;background:none;color:var(--crema);display:grid;place-items:center;padding:0}
+.fila{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 14px;margin-top:8px;background:rgba(58,28,14,.7)}
+.fila div{flex:1}.fila b{display:block;font-size:16px}.fila small{color:#B89B7A;font-size:13px}
+.fila .qty{background:var(--oscuro)}
+.totrow{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.vaciar{min-height:40px;padding:0;border:0;background:none;color:#B89B7A;font:600 14px Archivo,sans-serif;text-decoration:underline;text-underline-offset:4px}
+.totrow span{font-size:15px;color:#CDB79A}
+.totrow b{margin-left:8px;font:800 32px var(--display);color:var(--caramelo);font-variant-numeric:tabular-nums}
+.modo{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;background:var(--negro)}
+.modo button{height:46px;border:0;background:none;color:#B89B7A;font:600 15px Archivo,sans-serif}
+.modo button[aria-pressed=true]{background:var(--madera);color:var(--crema);font-weight:700}
+.campo{display:flex;flex-direction:column;gap:6px;margin-top:12px;font-size:13px;font-weight:600;color:#CDB79A}
+.campo input{height:46px;padding:0 14px;border:0;background:var(--madera);font:16px Archivo,sans-serif;color:var(--crema);outline:none}
+.campo input::placeholder{color:#8F7559}
+.campo input:focus{box-shadow:0 0 0 2px var(--caramelo)}
+.campo input.falta{background:#4A2A10}
+.campo .aviso{font-size:13px;font-weight:500;color:var(--ambar)}
+.enviar{margin-top:20px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;background:var(--lima);color:var(--negro);font:700 17px Archivo,sans-serif;text-decoration:none}
+.enviar:hover{background:#9BD44C}
+.nota{margin:12px 0 0;text-align:center;font-size:13px;line-height:1.45;color:#B89B7A}
+@media (max-width:640px){
+  .hoja{align-items:flex-end;padding:0}
+  .hoja .caja{max-width:none;max-height:92dvh;padding:10px 20px calc(24px + env(safe-area-inset-bottom))}
+  .manija{display:block;align-self:center;width:40px;height:4px;background:#5A3A24;margin-bottom:10px}
+}
+</style>
+<div class="barra" id="barra" hidden><button id="abrir" type="button" aria-haspopup="dialog"><span id="barN"></span><b id="barT"></b></button></div>
+<div class="hoja" id="hoja" hidden>
+  <div class="caja" role="dialog" aria-modal="true" aria-labelledby="tp">
+    <span class="manija" aria-hidden="true"></span>
+    <div class="hcab"><h2 id="tp">Tu pedido</h2><button class="x" id="cerrar" type="button" aria-label="Cerrar pedido"><svg class="ico" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 5l12 12M17 5L5 17"/></svg></button></div>
+    <div id="filas"></div>
+    <div class="totrow"><button class="vaciar" id="vaciar" type="button">Vaciar pedido</button><span>Total <b id="tot"></b></span></div>
+    <div class="modo" id="modo" role="group" aria-label="Tipo de entrega"><button type="button" data-m="Domicilio" aria-pressed="true">Domicilio</button><button type="button" data-m="Recoger en el local" aria-pressed="false">Recoger en el local</button></div>
+    <label class="campo">Tu nombre<input id="nom" autocomplete="name"></label>
+    <label class="campo" id="dirBox">Dirección y barrio<input id="dir" autocomplete="street-address" placeholder="Calle, número y barrio"><span class="aviso" id="avDir" hidden>Falta la dirección. Puedes darla por WhatsApp.</span></label>
+    <label class="campo">Notas para el pedido<input id="obs" placeholder="Ejemplo: la carne bien asada, sin cebolla"></label>
+    <p class="campo" id="avNom" hidden style="margin-top:10px"><span class="aviso">Te falta tu nombre. Toca «Enviar» otra vez si quieres mandarlo así.</span></p>
+    <a class="enviar" id="enviar" href="https://wa.me/573003521553" target="_blank" rel="noopener"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.6 19L4 20z"/></svg>Enviar pedido por WhatsApp</a>
+    <p class="nota">El valor del domicilio se confirma por WhatsApp. Al enviar aceptas que usemos tus datos solo para atender tu pedido, según nuestra <a href="privacidad.html">política de datos</a>.</p>
+  </div>
+</div>
+
+<script>
+{
+/* Número que recibe los pedidos (código de país + número, sin espacios) */
+const WA = '573003521553';
+
+/* Íconos de cada categoría (trazos SVG de 32×32) */
+const I = {
+  entradas:'M4 20h24M6 20a10 10 0 0 1 20 0M16 8v2M3 24h26',
+  asados:'M16 4c2 5 7 7 7 13a7 7 0 0 1-14 0c0-3 2-5 3-7 1 3 2 4 4 4-1-4 0-7 0-10z',
+  especiales:'M16 4l3.6 7.4 8.1 1.2-5.9 5.7 1.4 8.1L16 22.6l-7.2 3.8 1.4-8.1-5.9-5.7 8.1-1.2z',
+  picadas:'M9 4v9a3 3 0 0 0 3 3v12M9 4v7M12 4v7M6 4v7M23 4c-3 2-4 6-4 10h4v14',
+  hamburguesas:'M5 14a11 8 0 0 1 22 0zM4 18h24M6 22h20a2 2 0 0 1-2 4H8a2 2 0 0 1-2-4z',
+  cazuelas:'M4 14h24M6 14v6a6 6 0 0 0 6 6h8a6 6 0 0 0 6-6v-6M2 16h4M26 16h4M12 9c0-2 2-2 2-4M18 9c0-2 2-2 2-4',
+  pescados:'M3 16c5-7 15-7 20 0-5 7-15 7-20 0zM23 16l6-5v10zM10 15h.01',
+  arroces:'M4 15h24a12 10 0 0 1-24 0zM10 11l1-2M15 10l1-2M20 11l1-2',
+  pastas:'M8 4v24M5 4v6a3 3 0 0 0 6 0V4M17 22c0-5 10-5 10 0s-8 5-8 1 5-3 5-1',
+  infantil:'M16 28a12 12 0 1 0 0-24 12 12 0 0 0 0 24zM11 19c3 3 7 3 10 0M12 13h.01M20 13h.01',
+  adiciones:'M16 6v20M6 16h20',
+  jugos:'M8 10h16l-2 18H10zM20 10l3-7h3M8 16h16',
+  bebidas:'M13 3h6v5l3 4v16H10V12l3-4zM10 18h12',
+  cervezas:'M7 9h14v19H7zM21 13h3a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-3M7 9c0-3 2-5 4-4 1-2 5-2 6 0 2-1 4 1 4 4M12 14v10M16 14v10'
+};
+
+/* Grupos del menú lateral */
+const G = [['Comida',['entradas','asados','especiales','picadas','hamburguesas','cazuelas','pescados','arroces','pastas','infantil']],['Para acompañar',['adiciones']],['Bebidas',['jugos','bebidas','cervezas']]];
+
+/* La carta: [nombre, nota de la categoría, [[plato, precio, descripción], …]] */
+const M = {
+  entradas:['Entradas','',[['Chorizo tradicional de cerdo',16000,'Con patacones, queso y suero'],['Canastillas de plátano',16000,'6 canastillas rellenas de pico de gallo'],['Chips de plátano',16000,'Con queso y suero'],['Canastas caribeñas',22000,'Canastas de plátano rellenas de frutos del mar, decoradas con mejillones'],['Pinchos de camarón',27000,'Con patacón'],['Mini burgers',26000,'Con papas a la francesa']]],
+  asados:['Asados','Con patacones, papas a la francesa, yuca o papas al vapor, y ensalada',[['Churrasco',38000,'300 g'],['Baby beef',50000,'300 g'],['Lomo de res',40000,'300 g'],['Punta de anca',45000,'300 g'],['Lengua',37000,'300 g'],['Lomo de cerdo',39000,'300 g'],['Costillas BBQ',45000,'300 g'],['Chuleta',32000,'300 g'],['Pechuga grillé',35000,'300 g'],['Pechuga gratinada',38000,'300 g'],['Chicharrón',27000,'300 g']]],
+  especiales:['Especiales','Acompañados de puré',[['Lomo pimienta',55000,'300 g de lomo fino bañado en salsa pimienta'],['Filet mignon',60000,'300 g de lomo fino envuelto en tocineta, en salsa de champiñones frescos y demiglace'],['Lomo al queso',60000,'300 g relleno de queso mozzarella'],['Lomo al vino tinto',60000,'300 g con reducción en vino tinto'],['Lomo mar y tierra',60000,'300 g bañado en mix de mariscos'],['Lomo a los 4 quesos',60000,'300 g bañado en salsa de queso'],['Pechuga en salsa de champiñones',37000,'300 g'],['Pechuga en salsa de cilantro',37000,'300 g'],['Pechuga en salsa de queso',37000,'300 g'],['Pechuga bañada en salsa de tocineta',40000,'300 g'],['Chuleta en salsa tropical de piña',30000,'300 g']]],
+  picadas:['Picadas','',[['Picada mix (personal)',35000,'Res, cerdo, pechuga, chorizo y patacón'],['Carnipicada (3 personas)',90000,'Res, cerdo, pechuga, chicharrón, chorizo artesanal, queso costeño, patacones, papas a la francesa, yuca y ensalada fresca'],['Picada criolla',160000,'Res, cerdo, pechuga, chicharrón, chorizo artesanal, queso costeño, patacones, papas a la francesa, yuca y ensalada fresca']]],
+  hamburguesas:['Hamburguesas','Acompañadas de papas a la francesa',[['Hamburguesa carnívora',30000,'Pan brioche, carne artesanal y chorizo'],['Hamburguesa hawaiana',28000,'Pan brioche, piña y queso en baño de miel'],['Hamburguesa mixta',28000,'Pan brioche, carne artesanal y pollo apanado'],['Hamburguesa doble carne',30000,'Pan brioche y carne artesanal']]],
+  cazuelas:['Cazuelas','',[['Cazuela tradicional',40000,''],['Cazuela especial de la casa',45000,''],['Cazuela de camarón',45000,''],['Cazuela especial de camarón',50000,'']]],
+  pescados:['Pescados','Con patacones, papas a la francesa, puré de papas, yuca o papas al vapor, y ensalada',[['Róbalo a la plancha',35000,'300 g'],['Róbalo al ajillo',41000,'300 g'],['Róbalo al coco',41000,'300 g'],['Róbalo frutos del mar',41000,'300 g']]],
+  arroces:['Arroces','Acompañados de patacón y ensalada',[['Arroz a la marinera',39000,'Personal'],['Arroz de camarón',39000,'Personal'],['Arroz cubano',30000,'Personal']]],
+  pastas:['Pastas','Acompañadas de pan francés',[['Pasta carbonara',32000,''],['Pasta a los 4 quesos',32000,''],['Pasta a la marinera',32000,''],['Pasta cremosa con camarón',32000,''],['Spaghetti con camarón en pasta de ajo',32000,''],['Pasta Alfredo con pollo',32000,'']]],
+  infantil:['Infantil','',[['Nuggets de pollo',20000,''],['Choripapa',22000,''],['Mini burgers',26000,'']]],
+  adiciones:['Adiciones','',[['Puré de papa',5000,''],['Patacones',5000,''],['Papas a la francesa',6000,''],['Yuca',5000,''],['Porción de queso',5000,''],['Papas al vapor',5000,''],['Ensalada',5000,''],['Arroz blanco',5000,'']]],
+  jugos:['Jugos','',[['Milo',10000,''],['Zapote en leche',10000,''],['Guanábana',10000,''],['Corozo',10000,''],['Mora',10000,''],['Maracuyá',10000,''],['Limonada natural',10000,''],['Limonada cerezada',10000,''],['Limonada de coco',12000,'']]],
+  bebidas:['Bebidas','',[['Coca-Cola PET 400 ml',5000,''],['Jugo Hit 500 ml',5000,''],['Soda',5000,''],['Soda michelada',8000,''],['Ginger michelada',8000,''],['Postobón PET 400 ml',5000,''],['Agua en botella',3000,''],['Agua sabor manzana',5000,''],['Sodas saborizadas',13000,'']]],
+  cervezas:['Cervezas','',[['Costeñita',5000,''],['Águila tradicional',5000,''],['Águila Light',5000,''],['Club Colombia',7000,''],['Coronita',6000,'']]]
+};
+
+const $ = s => document.querySelector(s);
+const cop = n => '$' + n.toLocaleString('es-CO');
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const svg = (d, w) => `<svg class="ico" width="${w}" height="${w}" viewBox="0 0 32 32" aria-hidden="true"><path d="${d}"/></svg>`;
+
+/* Índice de platos: id = categoría-posición */
+const P = {};
+for (const k in M) M[k][2].forEach(([t, p, d], i) => P[k + '-' + i] = { k, t, p, d });
+const cart = {};
+let cat = 'asados';
+
+/* Menú de categorías */
+$('#cats').innerHTML = G.map(([g, ks]) => `<div class="grp"><p>${g}</p>${ks.map(k => `<button type="button" class="cat" data-cat="${k}" aria-pressed="${k === cat}">${svg(I[k], 22)}${M[k][0]}</button>`).join('')}</div>`).join('');
+
+function control(id) {
+  const q = cart[id] || 0;
+  return q
+    ? `<span class="qty"><button type="button" data-id="${id}" data-d="-1" aria-label="Quitar un ${P[id].t}">−</button><b>${q}</b><button type="button" data-id="${id}" data-d="1" aria-label="Agregar otro ${P[id].t}">+</button></span>`
+    : `<button type="button" class="add" data-id="${id}" data-d="1" aria-label="Agregar ${P[id].t}">Agregar</button>`;
+}
+const fila = (id, conCat) => `<div class="it"><div><b>${P[id].t}</b>${P[id].d ? `<small>${P[id].d}</small>` : ''}${conCat ? `<em>${M[P[id].k][0]}</em>` : ''}</div><div class="der2"><span class="precio">${cop(P[id].p)}</span><span data-c="${id}">${control(id)}</span></div></div>`;
+const avisoAlcohol = '<p class="legal">Prohíbese el expendio de bebidas embriagantes a menores de edad. El exceso de alcohol es perjudicial para la salud.</p>';
+
+function pintar() {
+  const q = norm($('#q').value.trim());
+  $('#qx').hidden = !q;
+  if (q) {
+    const ids = Object.keys(P).filter(id => norm(P[id].t + ' ' + P[id].d + ' ' + M[P[id].k][0]).includes(q));
+    $('#panel').innerHTML = `<div class="phead">${svg('M14 14a7 7 0 1 0 0-.01M19 19l7 7', 40)}<h3>Resultados</h3><span>${ids.length} ${ids.length === 1 ? 'opción' : 'opciones'}</span></div>`
+      + (ids.length ? `<div class="items">${ids.map(id => fila(id, true)).join('')}</div>${ids.some(id => P[id].k === 'cervezas') ? avisoAlcohol : ''}` : '<p class="vacio">No encontramos nada con esa búsqueda. Prueba con otra palabra o escoge una categoría.</p>');
+  } else {
+    const [n, s, lista] = M[cat];
+    $('#panel').innerHTML = `<div class="phead">${svg(I[cat], 40)}<h3>${n}</h3><span>${lista.length} ${lista.length === 1 ? 'opción' : 'opciones'}</span></div>${s ? `<p class="pnota">${s}</p>` : '<div style="height:14px"></div>'}<div class="items">${lista.map((_, i) => fila(cat + '-' + i)).join('')}</div>${cat === 'cervezas' ? avisoAlcohol : ''}`;
+  }
+  document.querySelectorAll('.cat').forEach(b => b.setAttribute('aria-pressed', !q && b.dataset.cat === cat));
+}
+
+$('#cats').addEventListener('click', e => {
+  const b = e.target.closest('.cat'); if (!b) return;
+  cat = b.dataset.cat; $('#q').value = ''; pintar();
+  if (matchMedia('(max-width:900px)').matches) $('#panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+$('#q').addEventListener('input', pintar);
+$('#qx').addEventListener('click', () => { $('#q').value = ''; pintar(); $('#q').focus(); });
+
+/* Carrito */
+function cambiar(id, d) {
+  cart[id] = Math.max(0, (cart[id] || 0) + d);
+  if (!cart[id]) delete cart[id];
+  document.querySelectorAll(`[data-c="${id}"]`).forEach(el => el.innerHTML = control(id));
+  dibujar();
+}
+function dibujar() {
+  const ids = Object.keys(cart);
+  const n = ids.reduce((a, i) => a + cart[i], 0);
+  const t = ids.reduce((a, i) => a + cart[i] * P[i].p, 0);
+  $('#barra').hidden = !n || !$('#hoja').hidden;
+  $('#barN').textContent = `Ver pedido, ${n} ${n === 1 ? 'producto' : 'productos'}`;
+  $('#barT').textContent = $('#tot').textContent = cop(t);
+  $('#filas').innerHTML = ids.map(i => `<div class="fila"><div><b>${P[i].t}</b><small>${cop(P[i].p)} c/u</small></div><span class="qty"><button type="button" data-id="${i}" data-d="-1" aria-label="Quitar un ${P[i].t}">−</button><b>${cart[i]}</b><button type="button" data-id="${i}" data-d="1" aria-label="Agregar otro ${P[i].t}">+</button></span></div>`).join('');
+  if (!n && !$('#hoja').hidden) cerrar();
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) cambiar(b.dataset.id, +b.dataset.d); });
+
+let antes = null;
+function abrir() { antes = document.activeElement; $('#hoja').hidden = false; $('#barra').hidden = true; document.body.style.overflow = 'hidden'; $('#cerrar').focus(); }
+function cerrar() { $('#hoja').hidden = true; document.body.style.overflow = ''; dibujar(); (antes && document.contains(antes) ? antes : $('#abrir')).focus(); }
+$('#abrir').onclick = abrir;
+$('#cerrar').onclick = cerrar;
+$('#hoja').addEventListener('click', e => { if (e.target.id === 'hoja') cerrar(); });
+document.addEventListener('keydown', e => {
+  if ($('#hoja').hidden) return;
+  if (e.key === 'Escape') cerrar();
+  if (e.key === 'Tab') {
+    const f = [...$('#hoja').querySelectorAll('button,a,input')].filter(x => x.offsetParent);
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  }
+});
+$('#vaciar').onclick = () => { for (const k in cart) { delete cart[k]; document.querySelectorAll(`[data-c="${k}"]`).forEach(el => el.innerHTML = control(k)); } dibujar(); };
+
+let modo = 'Domicilio', avisado = false;
+$('#modo').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  modo = b.dataset.m;
+  [...$('#modo').children].forEach(x => x.setAttribute('aria-pressed', x === b));
+  $('#dirBox').hidden = modo !== 'Domicilio';
+  limpiarAvisos();
+};
+function limpiarAvisos() { avisado = false; $('#avDir').hidden = $('#avNom').hidden = true; $('#nom').classList.remove('falta'); $('#dir').classList.remove('falta'); }
+$('#nom').addEventListener('input', limpiarAvisos);
+$('#dir').addEventListener('input', limpiarAvisos);
+
+$('#enviar').onclick = e => {
+  const nom = $('#nom').value.trim(), dir = $('#dir').value.trim(), obs = $('#obs').value.trim();
+  const faltaNom = !nom, faltaDir = modo === 'Domicilio' && !dir;
+  if ((faltaNom || faltaDir) && !avisado) {
+    e.preventDefault(); avisado = true;
+    $('#nom').classList.toggle('falta', faltaNom); $('#avNom').hidden = !faltaNom;
+    $('#dir').classList.toggle('falta', faltaDir); $('#avDir').hidden = !faltaDir;
+    (faltaNom ? $('#nom') : $('#dir')).focus();
+    return;
+  }
+  const ids = Object.keys(cart);
+  const t = ids.reduce((a, i) => a + cart[i] * P[i].p, 0);
+  let m = 'Hola Carnívoros, quiero hacer un pedido:\n\n' + ids.map(i => `• ${cart[i]} x ${P[i].t} (${cop(cart[i] * P[i].p)})`).join('\n') + `\n\nTotal: ${cop(t)}\nEntrega: ${modo}`;
+  if (nom) m += `\nNombre: ${nom}`;
+  if (modo === 'Domicilio' && dir) m += `\nDirección: ${dir}`;
+  if (obs) m += `\nNotas: ${obs}`;
+  $('#enviar').href = `https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
+};
+
+/* Menú del celular */
+const bg = $('#burger'), mv = $('#movil');
+bg.onclick = () => { const o = mv.classList.toggle('abierto'); bg.setAttribute('aria-expanded', o); bg.setAttribute('aria-label', o ? 'Cerrar menú' : 'Abrir menú'); };
+mv.onclick = e => { if (e.target.closest('a')) { mv.classList.remove('abierto'); bg.setAttribute('aria-expanded', false); } };
+
+/* Abierto o cerrado, con la hora de Colombia */
+function estado() {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Bogota', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
+  const finde = p.weekday === 'Sat' || p.weekday === 'Sun', h = +p.hour + +p.minute / 60, cierre = finde ? 22 : 21, abierto = h >= 11.5 && h < cierre;
+  const e = $('#est'); e.textContent = abierto ? 'Abierto' : 'Cerrado'; e.className = abierto ? 'si' : 'no';
+  $('#st').textContent = abierto ? `hoy hasta las ${finde ? '10:00' : '9:00'} p.m.` : (h < 11.5 ? 'abrimos hoy a las 11:30 a.m.' : 'abrimos mañana a las 11:30 a.m.');
+}
+
+pintar(); dibujar(); estado(); setInterval(estado, 60000);
+}
+</script>
+</body>
+</html>
