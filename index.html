@@ -122,7 +122,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 <!-- ===== Carta ===== -->
 <style>
-#carta{position:relative;overflow:hidden}
+#carta{position:relative;overflow:clip}
 #carta .wrap{position:relative;z-index:1;padding-top:clamp(64px,8vw,104px);padding-bottom:clamp(56px,8vw,104px)}
 .ctit{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .ctit h2{font-size:clamp(60px,7vw,88px)}
@@ -159,6 +159,12 @@ button{font:inherit;cursor:pointer;color:inherit}
 .qty button{width:40px;height:40px;border:0;background:none;color:var(--crema);font:600 22px Archivo,sans-serif}
 .qty button:hover{color:var(--lima)}
 .qty b{min-width:22px;text-align:center;font-size:16px;font-variant-numeric:tabular-nums}
+.cambiar{display:none}
+.sigue{margin-top:20px;display:flex;justify-content:flex-end}
+.sigue button{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0;border:0;background:none;color:var(--lima);font:700 16px Archivo,sans-serif}
+.hcats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 0;margin-top:8px}
+.hcats .cat{flex-direction:column;justify-content:center;gap:6px;min-height:72px;padding:6px 2px;font-size:12px;text-align:center}
+.hcats .cat svg{width:26px;height:26px}
 .legal{margin:24px 0 0;font-size:13px;color:var(--suave)}
 .vacio{padding:32px 0;color:var(--crema2)}
 @media (max-width:1100px){.items{grid-template-columns:minmax(0,1fr)}}
@@ -178,6 +184,10 @@ button{font:inherit;cursor:pointer;color:inherit}
   .it{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:10px}
   .it small{max-width:300px;margin-inline:auto}
   .add,.qty button{height:44px}.add{padding:0 20px;font-size:15px}
+  .cambiar{display:flex;position:sticky;top:var(--hdr);z-index:5;align-items:center;gap:12px;width:100%;height:56px;padding:0 16px;border:0;background:var(--madera);color:var(--crema);font:700 16px Archivo,sans-serif;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+  .cambiar svg{color:var(--lima);flex:none}
+  .cambiar span{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--caramelo)}
+  .sigue{justify-content:center}
 }
 </style>
 <section id="carta">
@@ -191,7 +201,10 @@ button{font:inherit;cursor:pointer;color:inherit}
     </div>
     <div class="cuerpo">
       <nav class="cats" id="cats" aria-label="Categorías de la carta"></nav>
-      <div class="panel" id="panel" aria-live="polite"></div>
+      <div>
+        <button class="cambiar" id="cambiar" type="button" aria-haspopup="dialog"><svg class="ico" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><path id="cambiarIco" d=""/></svg><b id="cambiarTxt"></b><span>Cambiar categoría<svg class="ico" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <div class="panel" id="panel" aria-live="polite"></div>
+      </div>
     </div>
   </div>
 </section>
@@ -335,6 +348,13 @@ button{font:inherit;cursor:pointer;color:inherit}
   .manija{display:block;align-self:center;width:40px;height:4px;background:#5A3A24;margin-bottom:10px}
 }
 </style>
+<div class="hoja" id="hojaCats" hidden>
+  <div class="caja" role="dialog" aria-modal="true" aria-labelledby="tcats">
+    <span class="manija" aria-hidden="true"></span>
+    <div class="hcab"><h2 id="tcats">Categorías</h2><button class="x" id="cerrarCats" type="button" aria-label="Cerrar categorías"><svg class="ico" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 5l12 12M17 5L5 17"/></svg></button></div>
+    <div class="hcats" id="hcats"></div>
+  </div>
+</div>
 <div class="barra" id="barra" hidden><button id="abrir" type="button" aria-haspopup="dialog"><span id="barN"></span><b id="barT"></b></button></div>
 <div class="hoja" id="hoja" hidden>
   <div class="caja" role="dialog" aria-modal="true" aria-labelledby="tp">
@@ -408,6 +428,7 @@ const cart = {};
 let cat = 'asados';
 
 /* Menú de categorías */
+const ORDEN = G.flatMap(([, ks]) => ks);
 $('#cats').innerHTML = G.map(([g, ks]) => `<div class="grp"><p>${g}</p>${ks.map(k => `<button type="button" class="cat" data-cat="${k}" aria-pressed="${k === cat}">${svg(I[k], 22)}${M[k][0]}</button>`).join('')}</div>`).join('');
 
 function control(id) {
@@ -430,14 +451,34 @@ function pintar() {
     const [n, s, lista] = M[cat];
     $('#panel').innerHTML = `<div class="phead">${svg(I[cat], 40)}<h3>${n}</h3><span>${lista.length} ${lista.length === 1 ? 'opción' : 'opciones'}</span></div>${s ? `<p class="pnota">${s}</p>` : '<div style="height:14px"></div>'}<div class="items">${lista.map((_, i) => fila(cat + '-' + i)).join('')}</div>${cat === 'cervezas' ? avisoAlcohol : ''}`;
   }
+  if (!q) {
+    const sig = ORDEN[(ORDEN.indexOf(cat) + 1) % ORDEN.length];
+    $('#panel').insertAdjacentHTML('beforeend', `<div class="sigue"><button type="button" data-ir="${sig}">Siguiente: ${M[sig][0]}<svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>`);
+  }
+  $('#cambiarIco').setAttribute('d', q ? 'M14 14a7 7 0 1 0 0-.01M19 19l7 7' : I[cat]);
+  $('#cambiarTxt').textContent = q ? 'Resultados' : M[cat][0];
   document.querySelectorAll('.cat').forEach(b => b.setAttribute('aria-pressed', !q && b.dataset.cat === cat));
 }
+function irA(k) {
+  cat = k; $('#q').value = ''; pintar();
+  const destino = matchMedia('(max-width:900px)').matches ? $('#cambiar') : $('#panel');
+  destino.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 
-$('#cats').addEventListener('click', e => {
-  const b = e.target.closest('.cat'); if (!b) return;
-  cat = b.dataset.cat; $('#q').value = ''; pintar();
-  if (matchMedia('(max-width:900px)').matches) $('#panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+$('#cats').addEventListener('click', e => { const b = e.target.closest('.cat'); if (b) irA(b.dataset.cat); });
+$('#panel').addEventListener('click', e => { const b = e.target.closest('[data-ir]'); if (b) irA(b.dataset.ir); });
+
+/* Hoja de categorías (celular) */
+$('#hcats').innerHTML = ORDEN.map(k => `<button type="button" class="cat" data-cat="${k}">${svg(I[k], 26)}${M[k][0]}</button>`).join('');
+function abrirCats() { $('#hojaCats').hidden = false; document.body.style.overflow = 'hidden'; $('#cerrarCats').focus(); }
+function cerrarCats() { $('#hojaCats').hidden = true; document.body.style.overflow = ''; }
+$('#cambiar').onclick = abrirCats;
+$('#cerrarCats').onclick = () => { cerrarCats(); $('#cambiar').focus(); };
+$('#hojaCats').addEventListener('click', e => {
+  if (e.target.id === 'hojaCats') return cerrarCats();
+  const b = e.target.closest('.cat'); if (b) { cerrarCats(); irA(b.dataset.cat); }
 });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#hojaCats').hidden) cerrarCats(); });
 $('#q').addEventListener('input', pintar);
 $('#qx').addEventListener('click', () => { $('#q').value = ''; pintar(); $('#q').focus(); });
 
