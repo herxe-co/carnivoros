@@ -3,7 +3,7 @@
 Sitio estático: `index.html`, `privacidad.html` y la carpeta `assets/`. Funciona en GitHub Pages sin configuración extra.
 
 ## Antes de publicar
-- [ ] Confirmar con Jairo el número que recibe los pedidos. Hoy es el 300 352 1553 (`const WA` en `index.html` y el botón "Escribir por WhatsApp").
+- [x] Número del restaurante confirmado por Jairo: 304 597 3860 (`const WA` en `index.html`, el teléfono de Domicilios, el pie y `privacidad.html`).
 - [ ] Completar en `privacidad.html`: nombre o razón social, cédula o NIT, y correo electrónico (buscar los textos entre corchetes).
 - [ ] Revisar que los precios de la carta sigan vigentes.
 
