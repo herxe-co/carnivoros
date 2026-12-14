@@ -116,14 +116,14 @@ a,button{-webkit-tap-highlight-color:transparent}
 </style>
 <header class="top">
   <div class="wrap">
-    <nav class="d" aria-label="Secciones"><a href="#carta">Carta</a><a href="#historia">Historia</a><a href="#ubicacion">Ubicación</a></nav>
+    <nav class="d" aria-label="Secciones"><a href="#carta">Carta</a><a href="#historia" data-hist>Nuestra historia</a><a href="#ubicacion">Ubicación</a></nav>
     <a class="marca" href="#inicio"><img src="assets/logo.webp" alt="" width="42" height="54"><span><b>Carnívoros</b><small>Restaurante grill</small></span></a>
     <div class="der">
       <a class="pedir" href="#carta">Pedir</a>
       <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="movil" aria-label="Abrir menú"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
     </div>
   </div>
-  <nav class="movil" id="movil" aria-label="Secciones"><a href="#carta">Carta</a><a href="#historia">Historia</a><a href="#ubicacion">Ubicación</a></nav>
+  <nav class="movil" id="movil" aria-label="Secciones"><a href="#carta">Carta</a><a href="#historia" data-hist>Nuestra historia</a><a href="#ubicacion">Ubicación</a></nav>
 </header>
 
 <!-- ===== Portada ===== -->
@@ -252,40 +252,6 @@ a,button{-webkit-tap-highlight-color:transparent}
   </div>
 </section>
 
-<!-- ===== Nuestra historia ===== -->
-<style>
-#historia{position:relative;overflow:hidden;background:var(--madera)}
-#historia .fondo{filter:none}
-.hist{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:64px;align-items:center;padding-top:96px;padding-bottom:96px}
-.hist .logo{width:84px;height:auto;margin-bottom:20px}
-.hist h2{font-size:clamp(50px,5.5vw,72px);margin-bottom:24px}
-.hist p{max-width:560px;margin:0 0 18px;font-size:19px;line-height:1.6;color:#EBDDC8}
-.hist p+.link{display:inline-block;margin-top:12px}
-.hist .foto{height:640px;width:auto;display:block;box-shadow:0 24px 60px rgba(0,0,0,.5)}
-@media (max-width:900px){
-  #historia{background:var(--madera)}
-  #historia .fondo{display:none}
-  .hist{display:flex;flex-direction:column;padding:0 0 40px;text-align:center}
-  .hist .foto{order:-1;width:calc(100% + 2*clamp(16px,3vw,32px));max-width:none;margin:0 calc(-1*clamp(16px,3vw,32px));height:460px;object-fit:cover;object-position:center 55%;box-shadow:none}
-  .hist .texto{position:relative;margin:-48px 0 0;background:var(--panel);padding:40px 22px 44px}
-  .hist .logo{width:72px}
-  .hist p{font-size:17px;margin-inline:auto}
-}
-</style>
-<section id="historia">
-  <img class="fondo" src="assets/historia-fondo.webp" alt="" loading="lazy">
-  <div class="wrap hist">
-    <div class="texto">
-      <img class="logo" src="assets/logo.webp" alt="" loading="lazy">
-      <h2>Nuestra historia</h2>
-      <p>Carnívoros nació en 2017, en un momento muy difícil para nuestra familia. Jairo y su esposa necesitaban salir adelante y empezaron juntos, vendiendo postres hechos en casa.</p>
-      <p>Con trabajo y constancia ese emprendimiento creció hasta ser el restaurante que hoy te recibe en el Barrio Venus, y los carritos que llevan nuestra comida a otras zonas de Cereté.</p>
-      <a class="link" href="https://www.instagram.com/reels/Cg1yP5sgbV3/" target="_blank" rel="noopener">Ver el video en Instagram</a>
-    </div>
-    <img class="foto" src="assets/historia.webp" alt="Jairo y su esposa, dueños de Carnívoros, en el salón del restaurante" loading="lazy" width="435" height="640">
-  </div>
-</section>
-
 <!-- ===== Visítanos ===== -->
 <style>
 #ubicacion{position:relative;overflow:hidden;text-align:center}
@@ -349,10 +315,42 @@ a,button{-webkit-tap-highlight-color:transparent}
       <img src="assets/logo.webp" alt="" loading="lazy">
       <div><strong>Carnívoros</strong><p>Restaurante grill, Cereté, Córdoba · Instagram <a href="https://www.instagram.com/carnivoros_restaurantegrill/" target="_blank" rel="noopener">@carnivoros_restaurantegrill</a></p></div>
     </div>
-    <a href="privacidad.html" style="font-size:14px;min-height:40px;display:inline-flex;align-items:center">Política de tratamiento de datos</a>
+    <span style="display:flex;gap:24px;flex-wrap:wrap;justify-content:center"><a href="#historia" data-hist style="font-size:14px;min-height:40px;display:inline-flex;align-items:center">Nuestra historia</a><a href="privacidad.html" style="font-size:14px;min-height:40px;display:inline-flex;align-items:center">Política de tratamiento de datos</a></span>
   </div>
   <div class="wrap dos"><p style="margin:0">Diseño y desarrollo: <a href="https://herxe-co.github.io" target="_blank" rel="noopener">HERXE</a> · Iván Vergara</p></div>
 </footer>
+
+<!-- ===== Nuestra historia (ventana) ===== -->
+<style>
+#hojaHist .caja{max-width:920px;padding:0;display:grid;grid-template-columns:minmax(0,1fr) 360px}
+#hojaHist .txt{padding:40px 40px 36px;display:flex;flex-direction:column}
+#hojaHist .txt img{width:72px;height:auto;margin-bottom:16px}
+#hojaHist h2{font-size:clamp(40px,5vw,58px);margin-bottom:20px}
+#hojaHist p{margin:0 0 16px;font-size:17px;line-height:1.6;color:#EBDDC8}
+#hojaHist .link{margin-top:8px;align-self:flex-start}
+#hojaHist .foto{width:100%;height:100%;min-height:520px;object-fit:cover;object-position:center 55%;display:block}
+#hojaHist .x{position:absolute;top:10px;right:14px;margin:0;background:rgba(26,15,9,.75)}
+@media (max-width:760px){
+  #hojaHist .caja{display:flex;flex-direction:column;padding:0}
+  #hojaHist .foto{order:-1;min-height:0;height:300px;flex:none}
+  #hojaHist .txt{padding:28px 20px calc(28px + env(safe-area-inset-bottom));text-align:center;align-items:center}
+  #hojaHist p{font-size:16px}
+  #hojaHist .link{align-self:center}
+}
+</style>
+<div class="hoja" id="hojaHist" hidden>
+  <div class="caja" role="dialog" aria-modal="true" aria-labelledby="thist">
+    <div class="txt">
+      <img src="assets/logo.webp" alt="" loading="lazy">
+      <h2 id="thist">Nuestra historia</h2>
+      <p>Carnívoros nació en 2017, en un momento muy difícil para nuestra familia. Jairo y su esposa necesitaban salir adelante y empezaron juntos, vendiendo postres hechos en casa.</p>
+      <p>Con trabajo y constancia ese emprendimiento creció hasta ser el restaurante que hoy te recibe en el Barrio Venus, y los carritos que llevan nuestra comida a otras zonas de Cereté.</p>
+      <a class="link" href="https://www.instagram.com/reels/Cg1yP5sgbV3/" target="_blank" rel="noopener">Ver el video en Instagram</a>
+    </div>
+    <img class="foto" src="assets/historia.webp" alt="Jairo y su esposa, dueños de Carnívoros, en el salón del restaurante" loading="lazy">
+    <button class="x" id="cerrarHist" type="button" aria-label="Cerrar nuestra historia"><svg class="ico" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 5l12 12M17 5L5 17"/></svg></button>
+  </div>
+</div>
 
 <!-- ===== Carrito ===== -->
 <style>
@@ -618,6 +616,16 @@ $('#enviar').onclick = e => {
 const bg = $('#burger'), mv = $('#movil');
 bg.onclick = () => { const o = mv.classList.toggle('abierto'); bg.setAttribute('aria-expanded', o); bg.setAttribute('aria-label', o ? 'Cerrar menú' : 'Abrir menú'); };
 mv.onclick = e => { if (e.target.closest('a')) { mv.classList.remove('abierto'); bg.setAttribute('aria-expanded', false); } };
+
+/* Ventana de Nuestra historia */
+let antesHist = null;
+function abrirHist() { antesHist = document.activeElement; $('#hojaHist').hidden = false; document.body.style.overflow = 'hidden'; $('#cerrarHist').focus(); }
+function cerrarHist() { $('#hojaHist').hidden = true; document.body.style.overflow = ''; if (location.hash === '#historia') history.replaceState(null, '', location.pathname + location.search); antesHist?.focus?.(); }
+document.addEventListener('click', e => { const a = e.target.closest('[data-hist]'); if (a) { e.preventDefault(); mv.classList.remove('abierto'); bg.setAttribute('aria-expanded', false); abrirHist(); } });
+$('#cerrarHist').onclick = cerrarHist;
+$('#hojaHist').addEventListener('click', e => { if (e.target.id === 'hojaHist') cerrarHist(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#hojaHist').hidden) cerrarHist(); });
+if (location.hash === '#historia') abrirHist();
 
 /* Abierto o cerrado, con la hora de Colombia */
 function estado() {
