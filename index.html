@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Carnívoros Restaurante Grill">
 <meta property="og:title" content="Carnívoros Restaurante Grill · Cereté">
-<meta property="og:description" content="Mira la carta y pide a domicilio por WhatsApp.">
+<meta property="og:description" content="Mira el menú y pide a domicilio por WhatsApp.">
 <meta property="og:url" content="https://herxe-co.github.io/carnivoros/">
 <meta property="og:image" content="https://herxe-co.github.io/carnivoros/assets/compartir.jpg">
 <meta property="og:image:width" content="1200">
@@ -116,14 +116,14 @@ a,button{-webkit-tap-highlight-color:transparent}
 </style>
 <header class="top">
   <div class="wrap">
-    <nav class="d" aria-label="Secciones"><a href="#carta">Carta</a><a href="#historia" data-hist>Nuestra historia</a><a href="#ubicacion">Ubicación</a></nav>
+    <nav class="d" aria-label="Secciones"><a href="#carta">Menú</a><a href="#historia" data-hist>Nuestra historia</a><a href="#ubicacion">Ubicación</a></nav>
     <a class="marca" href="#inicio"><img src="assets/logo.webp" alt="" width="42" height="54"><span><b>Carnívoros</b><small>Restaurante grill</small></span></a>
     <div class="der">
       <a class="pedir" href="#carta">Pedir</a>
       <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="movil" aria-label="Abrir menú"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
     </div>
   </div>
-  <nav class="movil" id="movil" aria-label="Secciones"><a href="#carta">Carta</a><a href="#historia" data-hist>Nuestra historia</a><a href="#ubicacion">Ubicación</a></nav>
+  <nav class="movil" id="movil" aria-label="Secciones"><a href="#carta">Menú</a><a href="#historia" data-hist>Nuestra historia</a><a href="#ubicacion">Ubicación</a></nav>
 </header>
 
 <!-- ===== Portada ===== -->
@@ -146,7 +146,7 @@ a,button{-webkit-tap-highlight-color:transparent}
     <h1 class="sr">Carnívoros Restaurante Grill</h1>
     <img class="sello" src="assets/logo.webp" alt="Logo de Carnívoros: un cavernícola asando sobre un chorizo gigante" width="300" height="381">
     <p class="lugar">Barrio Venus, Cereté, Córdoba</p>
-    <div class="acciones"><a class="btn" href="#carta">Ver la carta y pedir</a><a class="link" href="#ubicacion">Cómo llegar</a></div>
+    <div class="acciones"><a class="btn" href="#carta">Ver el menú y pedir</a><a class="link" href="#ubicacion">Cómo llegar</a></div>
     <p class="estado" role="status"><strong id="est"></strong><span id="st">Todos los días desde las 11:30 a.m.</span></p>
   </div>
 </section>
@@ -237,13 +237,13 @@ a,button{-webkit-tap-highlight-color:transparent}
   <img class="fondo" src="assets/carta-fondo.webp" alt="" loading="lazy">
   <div class="wrap">
     <div class="ctit">
-      <div><h2>La carta</h2><p>Escoge una categoría, agrega lo que quieras y envía el pedido por WhatsApp.</p></div>
-      <label class="buscar">Buscar en toda la carta
+      <div><h2>El menú</h2><p>Escoge una categoría, agrega lo que quieras y envía el pedido por WhatsApp.</p></div>
+      <label class="buscar">Buscar en todo el menú
         <span><svg class="ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--caramelo)"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="q" type="search" placeholder="Lomo, camarón, limonada…" autocomplete="off"><button id="qx" type="button" aria-label="Limpiar búsqueda" hidden>×</button></span>
       </label>
     </div>
     <div class="cuerpo">
-      <nav class="cats" id="cats" aria-label="Categorías de la carta"></nav>
+      <nav class="cats" id="cats" aria-label="Categorías del menú"></nav>
       <div>
         <button class="cambiar" id="cambiar" type="button" aria-haspopup="dialog"><svg class="ico" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><path id="cambiarIco" d=""/></svg><b id="cambiarTxt"></b><span>Cambiar categoría<svg class="ico" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
         <div class="panel" id="panel" aria-live="polite"></div>
