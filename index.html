@@ -284,31 +284,41 @@ a,button{-webkit-tap-highlight-color:transparent}
 .bloque .dato{font-size:19px;font-weight:600;margin:2px 0 16px}
 .bloque .txt{font-size:18px;line-height:1.5;margin-bottom:22px}
 .bloque .link,.bloque .btn{margin-top:auto}
+.bloque .tel{margin-top:16px;font-size:15px;color:var(--suave)}.bloque .tel a{color:var(--crema);font-weight:600;white-space:nowrap}
+.sub{text-wrap:balance}
+.bloque .et.hoy{color:var(--lima);font-weight:600}
+.bloque .et.hoy::after{content:" · hoy"}
+.bloque .ahora{margin-top:6px;text-wrap:balance;font-size:16px;font-weight:600;color:var(--crema2)}
+.bloque .ahora b{color:var(--lima)}.bloque .ahora b.no{color:#FF8A7A}
+.bloque .mapa{display:block;width:100%;height:220px;border:0;margin:0 0 22px;filter:saturate(.85) contrast(.95)}
 @media (max-width:900px){.bloques{grid-template-columns:minmax(0,1fr);gap:16px}.sub{margin-bottom:32px;font-size:16px}.bloque{padding:36px 20px}.bloque .btn{align-self:stretch}}
 </style>
 <section id="ubicacion">
   <img class="fondo" src="assets/visitanos-fondo.webp" alt="" loading="lazy">
   <div class="wrap">
     <h2>Visítanos</h2>
-    <p class="sub">Te esperamos en el Barrio Venus, o te llevamos el pedido a la casa.</p>
+    <p class="sub">Ven al Barrio Venus o pide a domicilio.</p>
     <div class="bloques">
       <div class="bloque">
         <svg class="ico" width="44" height="44" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M16 9v7l5 3"/></svg>
         <h3>Horario</h3>
-        <p class="et">Lunes a viernes</p><p class="dato">11:30 a.m. – 9:00 p.m.</p>
-        <p class="et">Sábados y domingos</p><p class="dato" style="margin-bottom:0">11:30 a.m. – 10:00 p.m.</p>
+        <p class="et" data-dia="lv">Lunes a viernes</p><p class="dato">11:30 a.m. – 9:00 p.m.</p>
+        <p class="et" data-dia="fds">Sábados y domingos</p><p class="dato">11:30 a.m. – 10:00 p.m.</p>
+        <p class="ahora" id="ahora" role="status"></p>
       </div>
       <div class="bloque">
         <svg class="ico" width="44" height="44" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29s-9-8.5-9-15a9 9 0 0 1 18 0c0 6.5-9 15-9 15z"/><circle cx="16" cy="14" r="3.5"/></svg>
         <h3>Dónde estamos</h3>
         <p class="txt">Barrio Venus, al lado del Colegio Dolores Garrido, cerca a la Iglesia La Milagrosa. Cereté, Córdoba.</p>
-        <a class="link" href="https://www.google.com/maps/place/?q=place_id:ChIJXfyvDToqWo4RZoOmIF4aW6s" target="_blank" rel="noopener">Abrir en Google Maps</a>
+        <iframe class="mapa" title="Mapa de Carnívoros Restaurante Grill en Cereté" src="https://maps.google.com/maps?q=Carn%C3%ADvoros%20Restaurante%20Grill%2C%20Barrio%20Venus%2C%20Ceret%C3%A9%2C%20C%C3%B3rdoba&amp;z=16&amp;hl=es&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <a class="link" href="https://www.google.com/maps/place/?q=place_id:ChIJXfyvDToqWo4RZoOmIF4aW6s" target="_blank" rel="noopener">Cómo llegar</a>
       </div>
       <div class="bloque">
-        <svg class="ico" width="44" height="44" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27l1.8-5.4A11 11 0 1 1 11 25.6L5 27z"/></svg>
+        <svg class="ico" width="44" height="44" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 11h18l-1.6 16H8.6z"/><path d="M12 14V9a4 4 0 0 1 8 0v5"/></svg>
         <h3>Domicilios</h3>
-        <p class="et">WhatsApp y llamadas</p><p class="dato" style="margin-bottom:24px">300 352 1553</p>
-        <a class="btn" href="https://wa.me/573003521553" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <p class="txt">Arma tu pedido en el menú y te lo llevamos a la casa.</p>
+        <a class="btn" href="#carta">Hacer mi pedido</a>
+        <p class="tel">¿Dudas? Llama al <a href="tel:+573003521553">300 352 1553</a></p>
       </div>
     </div>
   </div>
@@ -638,6 +648,8 @@ function estado() {
   const finde = p.weekday === 'Sat' || p.weekday === 'Sun', h = +p.hour + +p.minute / 60, cierre = finde ? 22 : 21, abierto = h >= 11.5 && h < cierre;
   const e = $('#est'); e.textContent = abierto ? 'Abierto' : 'Cerrado'; e.className = abierto ? 'si' : 'no';
   $('#st').textContent = abierto ? `hoy hasta las ${finde ? '10:00' : '9:00'} p.m.` : (h < 11.5 ? 'abrimos hoy a las 11:30 a.m.' : 'abrimos mañana a las 11:30 a.m.');
+  document.querySelectorAll('[data-dia]').forEach(d => d.classList.toggle('hoy', d.dataset.dia === (finde ? 'fds' : 'lv')));
+  $('#ahora').innerHTML = `<b class="${abierto ? 'si' : 'no'}">${abierto ? 'Abierto ahora' : 'Cerrado ahora'}</b> · ${$('#st').textContent.replace(/(\d) ([ap]\.m\.)/g, '$1\u00a0$2')}`;
 }
 
 pintar(); dibujar(); estado(); setInterval(estado, 60000);
