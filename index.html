@@ -172,7 +172,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .cat:hover{color:var(--crema)}
 .cat[aria-pressed=true]{color:var(--lima);font-weight:700}
 .panel{background:var(--panel);padding:40px 44px 36px}
-.phead{display:flex;align-items:center;gap:16px}
+.phead{display:flex;align-items:center;gap:18px}
 
 .phead h3{font-size:clamp(40px,4.5vw,52px)}
 .phead .cuenta{margin-left:auto;font-size:14px;color:var(--suave);white-space:nowrap}
@@ -180,7 +180,8 @@ a,button{-webkit-tap-highlight-color:transparent}
 .cat .cnt{font:600 13px Archivo,sans-serif;color:var(--suave);font-variant-numeric:tabular-nums}
 .cat[aria-pressed=true] .cnt{color:var(--lima)}
 .cats .cat{font:800 22px var(--display);text-transform:uppercase;letter-spacing:.02em;min-height:46px}
-.ilus{width:36px;height:36px;object-fit:contain;flex:none}
+.ilus{width:40px;height:40px;object-fit:contain;flex:none}
+.cats .cat{gap:12px}
 .ilus.grande{width:72px;height:72px}
 .ilus.chico{width:32px;height:32px}
 .pnota{display:flex;align-items:baseline;gap:12px;margin:18px 0 10px;padding:14px 20px;background:#4A2412;font-size:16px;line-height:1.45;color:var(--crema)}
@@ -205,6 +206,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .hcats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
 .hcats .cat{flex-direction:column;justify-content:center;gap:2px;min-height:64px;padding:8px 4px;text-align:center;background:var(--madera);font:800 18px var(--display);text-transform:uppercase;color:var(--crema2)}
 .hcats .cat .nom{flex:none}
+.hcats .cat .ilus{width:48px;height:48px;margin-bottom:2px}
 .hcats .cat[aria-pressed=true]{background:var(--lima);color:var(--negro)}
 .hcats .cat[aria-pressed=true] .cnt{color:var(--negro)}
 .legal{margin:24px 0 0;font-size:13px;color:var(--suave)}
@@ -220,7 +222,8 @@ a,button{-webkit-tap-highlight-color:transparent}
   .cats{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:12px}
   .grp{display:contents}.grp p{display:none}
   .cat{flex-direction:column;justify-content:center;gap:2px;min-height:64px;padding:8px 4px;text-align:center;background:var(--madera)}
-  .cats .cat{font-size:18px}
+  .cats .cat{font-size:17px;gap:2px;min-height:0;padding:10px 4px}
+  .cat .ilus{width:52px;height:52px;margin-bottom:2px}
   .cat .nom{flex:none}
   .cat[aria-pressed=true]{background:var(--lima);color:var(--negro)}
   .cat[aria-pressed=true] .cnt{color:var(--negro)}
@@ -433,7 +436,7 @@ const WA = '573003521553';
 /* Ilustraciones por categoría (opcional).
    Cuando lleguen los dibujos del cavernícola, guárdalos en assets/categorias/ y agrégalos aquí, por ejemplo:
    asados: 'assets/categorias/asados.webp'. Mientras una categoría no tenga dibujo, se muestra solo el texto. */
-const ILUS = {};
+const ILUS = Object.fromEntries(["entradas", "asados", "especiales", "picadas", "hamburguesas", "cazuelas", "pescados", "arroces", "pastas", "infantil", "adiciones", "jugos", "bebidas", "cervezas"].map(k => [k, `assets/categorias/${k}.svg`]));
 
 /* Grupos del menú lateral */
 const G = [['Comida',['entradas','asados','especiales','picadas','hamburguesas','cazuelas','pescados','arroces','pastas','infantil']],['Para acompañar',['adiciones']],['Bebidas',['jugos','bebidas','cervezas']]];
