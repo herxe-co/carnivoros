@@ -254,7 +254,7 @@ a,button{-webkit-tap-highlight-color:transparent}
   <img class="fondo" src="assets/carta-fondo.webp" alt="" loading="lazy">
   <div class="wrap">
     <div class="ctit">
-      <div><h2>Menú</h2><p>Escoge una categoría, agrega lo que quieras y envía el pedido por WhatsApp.</p></div>
+      <div><h2>Menú</h2><p>Mira lo que hay, agrega lo que quieras y envía el pedido por WhatsApp.</p></div>
       <label class="buscar">Buscar en todo el menú
         <span><svg class="ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--caramelo)"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="q" type="search" placeholder="Lomo, camarón, limonada…" autocomplete="off"><button id="qx" type="button" aria-label="Limpiar búsqueda" hidden>×</button></span>
       </label>
@@ -262,7 +262,7 @@ a,button{-webkit-tap-highlight-color:transparent}
     <div class="cuerpo">
       <nav class="cats" id="cats" aria-label="Categorías del menú"></nav>
       <div>
-        <button class="cambiar" id="cambiar" type="button" aria-haspopup="dialog"><span id="cambiarIco"></span><b id="cambiarTxt"></b><span>Cambiar categoría<svg class="ico" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <button class="cambiar" id="cambiar" type="button" aria-haspopup="dialog"><span id="cambiarIco"></span><b id="cambiarTxt"></b><span>¿Qué más hay?<svg class="ico" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
         <div class="panel" id="panel" aria-live="polite"></div>
       </div>
     </div>
@@ -407,7 +407,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 <div class="hoja" id="hojaCats" hidden>
   <div class="caja" role="dialog" aria-modal="true" aria-labelledby="tcats">
     <span class="manija" aria-hidden="true"></span>
-    <div class="hcab"><h2 id="tcats">Categorías</h2><button class="x" id="cerrarCats" type="button" aria-label="Cerrar categorías"><svg class="ico" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 5l12 12M17 5L5 17"/></svg></button></div>
+    <div class="hcab"><h2 id="tcats">Todo el menú</h2><button class="x" id="cerrarCats" type="button" aria-label="Cerrar el menú"><svg class="ico" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 5l12 12M17 5L5 17"/></svg></button></div>
     <div class="hcats" id="hcats"></div>
   </div>
 </div>
@@ -490,7 +490,7 @@ function pintar() {
   if (q) {
     const ids = Object.keys(P).filter(id => norm(P[id].t + ' ' + P[id].d + ' ' + M[P[id].k][0]).includes(q));
     $('#panel').innerHTML = `<div class="phead"><h3>Resultados</h3><span class="cuenta">${ids.length} ${ids.length === 1 ? 'opción' : 'opciones'}</span></div>`
-      + (ids.length ? `<div class="items">${ids.map(id => fila(id, true)).join('')}</div>${ids.some(id => P[id].k === 'cervezas') ? avisoAlcohol : ''}` : '<p class="vacio">No encontramos nada con esa búsqueda. Prueba con otra palabra o escoge una categoría.</p>');
+      + (ids.length ? `<div class="items">${ids.map(id => fila(id, true)).join('')}</div>${ids.some(id => P[id].k === 'cervezas') ? avisoAlcohol : ''}` : '<p class="vacio">No encontramos nada con esa búsqueda. Prueba con otra palabra o mira el resto del menú.</p>');
   } else {
     const [n, s, lista] = M[cat];
     $('#panel').innerHTML = `<div class="phead">${figura(cat, 'grande')}<h3>${n}</h3><span class="cuenta">${lista.length} ${lista.length === 1 ? 'opción' : 'opciones'}</span></div>${s ? `<p class="pnota"><b>Acompañamiento</b><span>${s}</span></p>` : '<div style="height:14px"></div>'}<div class="items">${lista.map((_, i) => fila(cat + '-' + i)).join('')}</div>${cat === 'cervezas' ? avisoAlcohol : ''}`;
@@ -501,7 +501,7 @@ function pintar() {
     $('#panel').insertAdjacentHTML('beforeend', `<nav class="sigue" aria-label="Otras categorías">
       <button type="button" data-ir="${ant}"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>${M[ant][0]}</button>
       <button type="button" class="sig" data-ir="${sig}">${M[sig][0]}<svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      <button type="button" class="otra" data-abrir-cats>Cambiar categoría<svg class="ico" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <button type="button" class="otra" data-abrir-cats>¿Qué más hay?<svg class="ico" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     </nav>`);
   }
   $('#cambiarIco').innerHTML = q ? '' : figura(cat, 'chico');
