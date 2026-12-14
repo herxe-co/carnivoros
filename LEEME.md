@@ -18,3 +18,6 @@ Sitio estático: `index.html`, `privacidad.html` y la carpeta `assets/`. Funcion
 - Dominio propio.
 
 Diseño y desarrollo: HERXE · Iván Vergara
+
+## Ilustraciones de categorías (pendiente)
+Cuando lleguen los dibujos del cavernícola por categoría, guárdalos en `assets/categorias/` (por ejemplo `asados.webp`) y agrégalos al objeto `ILUS` del script de `index.html`. Sin dibujo, la categoría se muestra solo con texto.

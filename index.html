@@ -173,10 +173,18 @@ a,button{-webkit-tap-highlight-color:transparent}
 .cat[aria-pressed=true]{color:var(--lima);font-weight:700}
 .panel{background:var(--panel);padding:40px 44px 36px}
 .phead{display:flex;align-items:center;gap:16px}
-.phead svg{color:var(--lima);flex:none}
+
 .phead h3{font-size:clamp(40px,4.5vw,52px)}
-.phead span{margin-left:auto;font-size:14px;color:var(--suave);white-space:nowrap}
-.pnota{margin:10px 0 14px;font-size:15px;font-style:italic;color:var(--suave)}
+.phead .cuenta{margin-left:auto;font-size:14px;color:var(--suave);white-space:nowrap}
+.cat .nom{flex:1}
+.cat .cnt{font:600 13px Archivo,sans-serif;color:var(--suave);font-variant-numeric:tabular-nums}
+.cat[aria-pressed=true] .cnt{color:var(--lima)}
+.cats .cat{font:800 22px var(--display);text-transform:uppercase;letter-spacing:.02em;min-height:46px}
+.ilus{width:36px;height:36px;object-fit:contain;flex:none}
+.ilus.grande{width:72px;height:72px}
+.ilus.chico{width:32px;height:32px}
+.pnota{display:flex;align-items:baseline;gap:12px;margin:18px 0 10px;padding:14px 20px;background:#4A2412;font-size:16px;line-height:1.45;color:var(--crema)}
+.pnota b{flex:none;font:800 18px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--caramelo)}
 .items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 48px}
 .it{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:14px 0}
 .it b{display:block;font-size:17px}
@@ -194,9 +202,11 @@ a,button{-webkit-tap-highlight-color:transparent}
 .sigue button{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0;border:0;background:none;color:var(--lima);font:700 16px Archivo,sans-serif;text-align:left}
 .sigue .sig{justify-self:end;text-align:right}
 .sigue .otra{display:none}
-.hcats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 0;margin-top:8px}
-.hcats .cat{flex-direction:column;justify-content:center;gap:6px;min-height:72px;padding:6px 2px;font-size:12px;text-align:center}
-.hcats .cat svg{width:26px;height:26px}
+.hcats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.hcats .cat{flex-direction:column;justify-content:center;gap:2px;min-height:64px;padding:8px 4px;text-align:center;background:var(--madera);font:800 18px var(--display);text-transform:uppercase;color:var(--crema2)}
+.hcats .cat .nom{flex:none}
+.hcats .cat[aria-pressed=true]{background:var(--lima);color:var(--negro)}
+.hcats .cat[aria-pressed=true] .cnt{color:var(--negro)}
 .legal{margin:24px 0 0;font-size:13px;color:var(--suave)}
 .vacio{padding:32px 0;color:var(--crema2)}
 @media (max-width:1100px) and (min-width:901px){.items{grid-template-columns:minmax(0,1fr)}}
@@ -207,13 +217,17 @@ a,button{-webkit-tap-highlight-color:transparent}
   .ctit p{max-width:320px;margin-inline:auto}
   .buscar{width:100%}
   .cuerpo{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px}
-  .cats{position:static;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 0;padding:18px 8px}
+  .cats{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:12px}
   .grp{display:contents}.grp p{display:none}
-  .cat{flex-direction:column;justify-content:center;gap:6px;min-height:68px;padding:6px 2px;font-size:12px;text-align:center}
-  .cat svg{width:26px;height:26px}
+  .cat{flex-direction:column;justify-content:center;gap:2px;min-height:64px;padding:8px 4px;text-align:center;background:var(--madera)}
+  .cats .cat{font-size:18px}
+  .cat .nom{flex:none}
+  .cat[aria-pressed=true]{background:var(--lima);color:var(--negro)}
+  .cat[aria-pressed=true] .cnt{color:var(--negro)}
+  .pnota{flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:15px}
   .panel{padding:32px 18px 20px;scroll-margin-top:calc(var(--hdr) + 12px)}
   .phead{flex-direction:column;gap:10px}
-  .phead span{margin:0}
+  .phead .cuenta{margin:0}
   .items{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
   .it{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:16px 10px 12px;background:rgba(58,28,14,.55)}
   .it b{font-size:15px;line-height:1.3}
@@ -226,7 +240,7 @@ a,button{-webkit-tap-highlight-color:transparent}
   .it .qty{justify-content:space-between}
   .it .qty button{height:42px}
   .cambiar{display:flex;position:sticky;top:var(--hdr);z-index:5;align-items:center;gap:12px;width:100%;height:56px;padding:0 16px;border:0;background:var(--madera);color:var(--crema);font:700 16px Archivo,sans-serif;box-shadow:0 8px 20px rgba(0,0,0,.35)}
-  .cambiar svg{color:var(--lima);flex:none}
+  .cambiar>svg{flex:none}
   .cambiar span{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--caramelo)}
   .sigue{grid-template-columns:1fr 1fr;gap:4px 12px}
   .sigue button{font-size:15px}
@@ -245,7 +259,7 @@ a,button{-webkit-tap-highlight-color:transparent}
     <div class="cuerpo">
       <nav class="cats" id="cats" aria-label="Categorías del menú"></nav>
       <div>
-        <button class="cambiar" id="cambiar" type="button" aria-haspopup="dialog"><svg class="ico" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><path id="cambiarIco" d=""/></svg><b id="cambiarTxt"></b><span>Cambiar categoría<svg class="ico" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <button class="cambiar" id="cambiar" type="button" aria-haspopup="dialog"><span id="cambiarIco"></span><b id="cambiarTxt"></b><span>Cambiar categoría<svg class="ico" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
         <div class="panel" id="panel" aria-live="polite"></div>
       </div>
     </div>
@@ -416,23 +430,10 @@ a,button{-webkit-tap-highlight-color:transparent}
 /* Número que recibe los pedidos (código de país + número, sin espacios) */
 const WA = '573003521553';
 
-/* Íconos de cada categoría (trazos SVG de 32×32) */
-const I = {
-  entradas:'M4 20h24M6 20a10 10 0 0 1 20 0M16 8v2M3 24h26',
-  asados:'M16 4c2 5 7 7 7 13a7 7 0 0 1-14 0c0-3 2-5 3-7 1 3 2 4 4 4-1-4 0-7 0-10z',
-  especiales:'M16 4l3.6 7.4 8.1 1.2-5.9 5.7 1.4 8.1L16 22.6l-7.2 3.8 1.4-8.1-5.9-5.7 8.1-1.2z',
-  picadas:'M9 4v9a3 3 0 0 0 3 3v12M9 4v7M12 4v7M6 4v7M23 4c-3 2-4 6-4 10h4v14',
-  hamburguesas:'M5 14a11 8 0 0 1 22 0zM4 18h24M6 22h20a2 2 0 0 1-2 4H8a2 2 0 0 1-2-4z',
-  cazuelas:'M4 14h24M6 14v6a6 6 0 0 0 6 6h8a6 6 0 0 0 6-6v-6M2 16h4M26 16h4M12 9c0-2 2-2 2-4M18 9c0-2 2-2 2-4',
-  pescados:'M3 16c5-7 15-7 20 0-5 7-15 7-20 0zM23 16l6-5v10zM10 15h.01',
-  arroces:'M4 15h24a12 10 0 0 1-24 0zM10 11l1-2M15 10l1-2M20 11l1-2',
-  pastas:'M8 4v24M5 4v6a3 3 0 0 0 6 0V4M17 22c0-5 10-5 10 0s-8 5-8 1 5-3 5-1',
-  infantil:'M16 28a12 12 0 1 0 0-24 12 12 0 0 0 0 24zM11 19c3 3 7 3 10 0M12 13h.01M20 13h.01',
-  adiciones:'M16 6v20M6 16h20',
-  jugos:'M8 10h16l-2 18H10zM20 10l3-7h3M8 16h16',
-  bebidas:'M13 3h6v5l3 4v16H10V12l3-4zM10 18h12',
-  cervezas:'M7 9h14v19H7zM21 13h3a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-3M7 9c0-3 2-5 4-4 1-2 5-2 6 0 2-1 4 1 4 4M12 14v10M16 14v10'
-};
+/* Ilustraciones por categoría (opcional).
+   Cuando lleguen los dibujos del cavernícola, guárdalos en assets/categorias/ y agrégalos aquí, por ejemplo:
+   asados: 'assets/categorias/asados.webp'. Mientras una categoría no tenga dibujo, se muestra solo el texto. */
+const ILUS = {};
 
 /* Grupos del menú lateral */
 const G = [['Comida',['entradas','asados','especiales','picadas','hamburguesas','cazuelas','pescados','arroces','pastas','infantil']],['Para acompañar',['adiciones']],['Bebidas',['jugos','bebidas','cervezas']]];
@@ -440,14 +441,14 @@ const G = [['Comida',['entradas','asados','especiales','picadas','hamburguesas',
 /* La carta: [nombre, nota de la categoría, [[plato, precio, descripción], …]] */
 const M = {
   entradas:['Entradas','',[['Chorizo tradicional de cerdo',16000,'Con patacones, queso y suero'],['Canastillas de plátano',16000,'6 canastillas rellenas de pico de gallo'],['Chips de plátano',16000,'Con queso y suero'],['Canastas caribeñas',22000,'Canastas de plátano rellenas de frutos del mar, decoradas con mejillones'],['Pinchos de camarón',27000,'Con patacón'],['Mini burgers',26000,'Con papas a la francesa']]],
-  asados:['Asados','Con patacones, papas a la francesa, yuca o papas al vapor, y ensalada',[['Churrasco',38000,'300 g'],['Baby beef',50000,'300 g'],['Lomo de res',40000,'300 g'],['Punta de anca',45000,'300 g'],['Lengua',37000,'300 g'],['Lomo de cerdo',39000,'300 g'],['Costillas BBQ',45000,'300 g'],['Chuleta',32000,'300 g'],['Pechuga grillé',35000,'300 g'],['Pechuga gratinada',38000,'300 g'],['Chicharrón',27000,'300 g']]],
-  especiales:['Especiales','Acompañados de puré',[['Lomo pimienta',55000,'300 g de lomo fino bañado en salsa pimienta'],['Filet mignon',60000,'300 g de lomo fino envuelto en tocineta, en salsa de champiñones frescos y demiglace'],['Lomo al queso',60000,'300 g relleno de queso mozzarella'],['Lomo al vino tinto',60000,'300 g con reducción en vino tinto'],['Lomo mar y tierra',60000,'300 g bañado en mix de mariscos'],['Lomo a los 4 quesos',60000,'300 g bañado en salsa de queso'],['Pechuga en salsa de champiñones',37000,'300 g'],['Pechuga en salsa de cilantro',37000,'300 g'],['Pechuga en salsa de queso',37000,'300 g'],['Pechuga bañada en salsa de tocineta',40000,'300 g'],['Chuleta en salsa tropical de piña',30000,'300 g']]],
+  asados:['Asados','Patacones, papas a la francesa, yuca o papas al vapor (escoge uno), y ensalada',[['Churrasco',38000,'300 g'],['Baby beef',50000,'300 g'],['Lomo de res',40000,'300 g'],['Punta de anca',45000,'300 g'],['Lengua',37000,'300 g'],['Lomo de cerdo',39000,'300 g'],['Costillas BBQ',45000,'300 g'],['Chuleta',32000,'300 g'],['Pechuga grillé',35000,'300 g'],['Pechuga gratinada',38000,'300 g'],['Chicharrón',27000,'300 g']]],
+  especiales:['Especiales','Puré',[['Lomo pimienta',55000,'300 g de lomo fino bañado en salsa pimienta'],['Filet mignon',60000,'300 g de lomo fino envuelto en tocineta, en salsa de champiñones frescos y demiglace'],['Lomo al queso',60000,'300 g relleno de queso mozzarella'],['Lomo al vino tinto',60000,'300 g con reducción en vino tinto'],['Lomo mar y tierra',60000,'300 g bañado en mix de mariscos'],['Lomo a los 4 quesos',60000,'300 g bañado en salsa de queso'],['Pechuga en salsa de champiñones',37000,'300 g'],['Pechuga en salsa de cilantro',37000,'300 g'],['Pechuga en salsa de queso',37000,'300 g'],['Pechuga bañada en salsa de tocineta',40000,'300 g'],['Chuleta en salsa tropical de piña',30000,'300 g']]],
   picadas:['Picadas','',[['Picada mix (personal)',35000,'Res, cerdo, pechuga, chorizo y patacón'],['Carnipicada (3 personas)',90000,'Res, cerdo, pechuga, chicharrón, chorizo artesanal, queso costeño, patacones, papas a la francesa, yuca y ensalada fresca'],['Picada criolla',160000,'Res, cerdo, pechuga, chicharrón, chorizo artesanal, queso costeño, patacones, papas a la francesa, yuca y ensalada fresca']]],
-  hamburguesas:['Hamburguesas','Acompañadas de papas a la francesa',[['Hamburguesa carnívora',30000,'Pan brioche, carne artesanal y chorizo'],['Hamburguesa hawaiana',28000,'Pan brioche, piña y queso en baño de miel'],['Hamburguesa mixta',28000,'Pan brioche, carne artesanal y pollo apanado'],['Hamburguesa doble carne',30000,'Pan brioche y carne artesanal']]],
+  hamburguesas:['Hamburguesas','Papas a la francesa',[['Hamburguesa carnívora',30000,'Pan brioche, carne artesanal y chorizo'],['Hamburguesa hawaiana',28000,'Pan brioche, piña y queso en baño de miel'],['Hamburguesa mixta',28000,'Pan brioche, carne artesanal y pollo apanado'],['Hamburguesa doble carne',30000,'Pan brioche y carne artesanal']]],
   cazuelas:['Cazuelas','',[['Cazuela tradicional',40000,''],['Cazuela especial de la casa',45000,''],['Cazuela de camarón',45000,''],['Cazuela especial de camarón',50000,'']]],
-  pescados:['Pescados','Con patacones, papas a la francesa, puré de papas, yuca o papas al vapor, y ensalada',[['Róbalo a la plancha',35000,'300 g'],['Róbalo al ajillo',41000,'300 g'],['Róbalo al coco',41000,'300 g'],['Róbalo frutos del mar',41000,'300 g']]],
-  arroces:['Arroces','Acompañados de patacón y ensalada',[['Arroz a la marinera',39000,'Personal'],['Arroz de camarón',39000,'Personal'],['Arroz cubano',30000,'Personal']]],
-  pastas:['Pastas','Acompañadas de pan francés',[['Pasta carbonara',32000,''],['Pasta a los 4 quesos',32000,''],['Pasta a la marinera',32000,''],['Pasta cremosa con camarón',32000,''],['Spaghetti con camarón en pasta de ajo',32000,''],['Pasta Alfredo con pollo',32000,'']]],
+  pescados:['Pescados','Patacones, papas a la francesa, puré de papas, yuca o papas al vapor (escoge uno), y ensalada',[['Róbalo a la plancha',35000,'300 g'],['Róbalo al ajillo',41000,'300 g'],['Róbalo al coco',41000,'300 g'],['Róbalo frutos del mar',41000,'300 g']]],
+  arroces:['Arroces','Patacón y ensalada',[['Arroz a la marinera',39000,'Personal'],['Arroz de camarón',39000,'Personal'],['Arroz cubano',30000,'Personal']]],
+  pastas:['Pastas','Pan francés',[['Pasta carbonara',32000,''],['Pasta a los 4 quesos',32000,''],['Pasta a la marinera',32000,''],['Pasta cremosa con camarón',32000,''],['Spaghetti con camarón en pasta de ajo',32000,''],['Pasta Alfredo con pollo',32000,'']]],
   infantil:['Infantil','',[['Nuggets de pollo',20000,''],['Choripapa',22000,''],['Mini burgers',26000,'']]],
   adiciones:['Adiciones','',[['Puré de papa',5000,''],['Patacones',5000,''],['Papas a la francesa',6000,''],['Yuca',5000,''],['Porción de queso',5000,''],['Papas al vapor',5000,''],['Ensalada',5000,''],['Arroz blanco',5000,'']]],
   jugos:['Jugos','',[['Milo',10000,''],['Zapote en leche',10000,''],['Guanábana',10000,''],['Corozo',10000,''],['Mora',10000,''],['Maracuyá',10000,''],['Limonada natural',10000,''],['Limonada cerezada',10000,''],['Limonada de coco',12000,'']]],
@@ -458,7 +459,8 @@ const M = {
 const $ = s => document.querySelector(s);
 const cop = n => '$' + n.toLocaleString('es-CO');
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-const svg = (d, w) => `<svg class="ico" width="${w}" height="${w}" viewBox="0 0 32 32" aria-hidden="true"><path d="${d}"/></svg>`;
+const figura = (k, cls = '') => ILUS[k] ? `<img class="ilus ${cls}" src="${ILUS[k]}" alt="">` : '';
+const boton = k => `<button type="button" class="cat" data-cat="${k}" aria-pressed="${k === cat}">${figura(k)}<span class="nom">${M[k][0]}</span><span class="cnt">${M[k][2].length}</span></button>`;
 
 /* Índice de platos: id = categoría-posición */
 const P = {};
@@ -468,7 +470,7 @@ let cat = 'asados';
 
 /* Menú de categorías */
 const ORDEN = G.flatMap(([, ks]) => ks);
-$('#cats').innerHTML = G.map(([g, ks]) => `<div class="grp"><p>${g}</p>${ks.map(k => `<button type="button" class="cat" data-cat="${k}" aria-pressed="${k === cat}">${svg(I[k], 22)}${M[k][0]}</button>`).join('')}</div>`).join('');
+$('#cats').innerHTML = G.map(([g, ks]) => `<div class="grp"><p>${g}</p>${ks.map(boton).join('')}</div>`).join('');
 
 function control(id) {
   const q = cart[id] || 0;
@@ -484,11 +486,11 @@ function pintar() {
   $('#qx').hidden = !q;
   if (q) {
     const ids = Object.keys(P).filter(id => norm(P[id].t + ' ' + P[id].d + ' ' + M[P[id].k][0]).includes(q));
-    $('#panel').innerHTML = `<div class="phead">${svg('M14 14a7 7 0 1 0 0-.01M19 19l7 7', 40)}<h3>Resultados</h3><span>${ids.length} ${ids.length === 1 ? 'opción' : 'opciones'}</span></div>`
+    $('#panel').innerHTML = `<div class="phead"><h3>Resultados</h3><span class="cuenta">${ids.length} ${ids.length === 1 ? 'opción' : 'opciones'}</span></div>`
       + (ids.length ? `<div class="items">${ids.map(id => fila(id, true)).join('')}</div>${ids.some(id => P[id].k === 'cervezas') ? avisoAlcohol : ''}` : '<p class="vacio">No encontramos nada con esa búsqueda. Prueba con otra palabra o escoge una categoría.</p>');
   } else {
     const [n, s, lista] = M[cat];
-    $('#panel').innerHTML = `<div class="phead">${svg(I[cat], 40)}<h3>${n}</h3><span>${lista.length} ${lista.length === 1 ? 'opción' : 'opciones'}</span></div>${s ? `<p class="pnota">${s}</p>` : '<div style="height:14px"></div>'}<div class="items">${lista.map((_, i) => fila(cat + '-' + i)).join('')}</div>${cat === 'cervezas' ? avisoAlcohol : ''}`;
+    $('#panel').innerHTML = `<div class="phead">${figura(cat, 'grande')}<h3>${n}</h3><span class="cuenta">${lista.length} ${lista.length === 1 ? 'opción' : 'opciones'}</span></div>${s ? `<p class="pnota"><b>Acompañamiento</b><span>${s}</span></p>` : '<div style="height:14px"></div>'}<div class="items">${lista.map((_, i) => fila(cat + '-' + i)).join('')}</div>${cat === 'cervezas' ? avisoAlcohol : ''}`;
   }
   if (!q) {
     const i = ORDEN.indexOf(cat), n = ORDEN.length;
@@ -499,7 +501,7 @@ function pintar() {
       <button type="button" class="otra" data-abrir-cats>Cambiar categoría<svg class="ico" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     </nav>`);
   }
-  $('#cambiarIco').setAttribute('d', q ? 'M14 14a7 7 0 1 0 0-.01M19 19l7 7' : I[cat]);
+  $('#cambiarIco').innerHTML = q ? '' : figura(cat, 'chico');
   $('#cambiarTxt').textContent = q ? 'Resultados' : M[cat][0];
   document.querySelectorAll('.cat').forEach(b => b.setAttribute('aria-pressed', !q && b.dataset.cat === cat));
 }
@@ -513,7 +515,7 @@ $('#cats').addEventListener('click', e => { const b = e.target.closest('.cat'); 
 $('#panel').addEventListener('click', e => { const b = e.target.closest('[data-ir]'); if (b) irA(b.dataset.ir); if (e.target.closest('[data-abrir-cats]')) abrirCats(); });
 
 /* Hoja de categorías (celular) */
-$('#hcats').innerHTML = ORDEN.map(k => `<button type="button" class="cat" data-cat="${k}">${svg(I[k], 26)}${M[k][0]}</button>`).join('');
+$('#hcats').innerHTML = ORDEN.map(boton).join('');
 function abrirCats() { $('#hojaCats').hidden = false; document.body.style.overflow = 'hidden'; $('#cerrarCats').focus(); }
 function cerrarCats() { $('#hojaCats').hidden = true; document.body.style.overflow = ''; }
 $('#cambiar').onclick = abrirCats;
