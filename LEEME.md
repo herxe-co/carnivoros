@@ -11,6 +11,7 @@ Sitio estático: `index.html`, `privacidad.html` y la carpeta `assets/`. Funcion
 - **Carta:** objeto `M` en el script de `index.html`. Cada plato es `['Nombre', precio, 'descripción']`.
 - **Horario:** función `estado()` del script y bloque "Horario" de la sección Visítanos.
 - **Fotos:** reemplazar los archivos de `assets/` con el mismo nombre.
+- **Foto de portada:** hay tres tamaños (`salon-640`, `salon-1024`, `salon-1600`); cada celular descarga solo el que le sirve. Si cambia la foto, hay que generar los tres. El logo también va en dos tamaños (`logo-120` para el encabezado y el pie, `logo-400` para la portada).
 
 ## Pendiente con el cliente
 - Puntos móviles (Punto de las patillas y Punto del mercado): dirección, horario y si siguen activos.

@@ -6,7 +6,7 @@
 <title>Carnívoros Restaurante Grill · Cereté, Córdoba</title>
 <meta name="description" content="Carnívoros Restaurante Grill en el Barrio Venus de Cereté, Córdoba. Asados, especiales, picadas, cazuelas, pastas y más. Pide a domicilio por WhatsApp.">
 <meta name="theme-color" content="#3A1C0E">
-<link rel="icon" type="image/png" href="assets/icono.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
 <link rel="apple-touch-icon" href="assets/icono.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Carnívoros Restaurante Grill">
@@ -20,8 +20,9 @@
 <meta property="og:locale" content="es_CO">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://herxe-co.github.io/carnivoros/">
+<link rel="preload" as="image" href="assets/salon-1024.webp" imagesrcset="assets/salon-640.webp 640w, assets/salon-1024.webp 1024w, assets/salon-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;800&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;800&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"Carnívoros Restaurante Grill","servesCuisine":"Parrilla","telephone":"+57 300 352 1553","address":{"@type":"PostalAddress","streetAddress":"Barrio Venus, al lado del Colegio Dolores Garrido","addressLocality":"Cereté","addressRegion":"Córdoba","addressCountry":"CO"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"11:30","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"11:30","closes":"22:00"}],"sameAs":["https://www.instagram.com/carnivoros_restaurantegrill/"]}
 </script>
@@ -117,7 +118,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 <header class="top">
   <div class="wrap">
     <nav class="d" aria-label="Secciones"><a href="#carta">Menú</a><a href="#historia" data-hist>Nuestra historia</a><a href="#ubicacion">Ubicación</a></nav>
-    <a class="marca" href="#inicio"><img src="assets/logo.webp" alt="" width="42" height="54"><span><b>Carnívoros</b><small>Restaurante grill</small></span></a>
+    <a class="marca" href="#inicio"><img src="assets/logo-120.webp" alt="" width="42" height="54"><span><b>Carnívoros</b><small>Restaurante grill</small></span></a>
     <div class="der">
       <a class="pedir" href="#carta">Pedir</a>
       <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="movil" aria-label="Abrir menú"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
@@ -141,10 +142,10 @@ a,button{-webkit-tap-highlight-color:transparent}
 @media (max-width:520px){.lugar{font-size:13px;letter-spacing:.1em}.acciones{flex-direction:column;width:100%;gap:22px}.hero .btn{width:100%;max-width:320px}}
 </style>
 <section class="hero" id="inicio">
-  <img class="fondo" src="assets/salon.webp" alt="" fetchpriority="high">
+  <img class="fondo" src="assets/salon-1024.webp" srcset="assets/salon-640.webp 640w, assets/salon-1024.webp 1024w, assets/salon-1600.webp 1600w" sizes="100vw" alt="" fetchpriority="high" decoding="async">
   <div class="wrap">
     <h1 class="sr">Carnívoros Restaurante Grill</h1>
-    <img class="sello" src="assets/logo.webp" alt="Logo de Carnívoros: un cavernícola asando sobre un chorizo gigante" width="300" height="381">
+    <img class="sello" src="assets/logo-400.webp" alt="Logo de Carnívoros: un cavernícola asando sobre un chorizo gigante" width="300" height="381">
     <p class="lugar">Barrio Venus, Cereté, Córdoba</p>
     <div class="acciones"><a class="btn" href="#carta">Ver el menú y pedir</a><a class="link" href="#ubicacion">Cómo llegar</a></div>
     <p class="estado" role="status"><strong id="est"></strong><span id="st">Todos los días desde las 11:30 a.m.</span></p>
@@ -168,7 +169,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .cats{background:var(--panel);padding:28px 24px;position:sticky;top:calc(var(--hdr) + 16px)}
 .grp p{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--suave)}
 .grp+.grp{margin-top:18px}
-.cat{width:100%;display:flex;align-items:center;gap:12px;min-height:44px;padding:0;border:0;background:none;color:var(--crema2);font:500 16px Archivo,sans-serif;text-align:left}
+.cat{width:100%;display:flex;align-items:center;gap:12px;min-height:44px;padding:0;border:0;background:none;color:var(--crema2);font:600 16px Archivo,sans-serif;text-align:left}
 .cat:hover{color:var(--crema)}
 .cat[aria-pressed=true]{color:var(--lima);font-weight:700}
 .panel{background:var(--panel);padding:40px 44px 36px}
@@ -251,7 +252,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 }
 </style>
 <section id="carta">
-  <img class="fondo" src="assets/carta-fondo.webp" alt="" loading="lazy">
+  <img class="fondo" src="assets/carta-fondo.webp" alt="" loading="lazy" decoding="async">
   <div class="wrap">
     <div class="ctit">
       <div><h2>Menú</h2><p>Mira lo que hay, agrega lo que quieras y envía el pedido por WhatsApp.</p></div>
@@ -310,7 +311,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 @media (max-width:900px){.bloques{grid-template-columns:minmax(0,1fr);gap:16px}.sub{margin-bottom:32px;font-size:16px}.bloque{padding:36px 20px}.bloque .btn{align-self:stretch}}
 </style>
 <section id="ubicacion">
-  <img class="fondo" src="assets/visitanos-fondo.webp" alt="" loading="lazy">
+  <img class="fondo" src="assets/visitanos-fondo.webp" alt="" loading="lazy" decoding="async">
   <div class="wrap">
     <h2>Visítanos</h2>
     <p class="sub">Ven al Barrio Venus o pide a domicilio.</p>
@@ -361,7 +362,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 <footer class="pie">
   <div class="wrap uno">
     <div class="id">
-      <img src="assets/logo.webp" alt="" loading="lazy">
+      <img src="assets/logo-120.webp" alt="" width="57" height="72" loading="lazy" decoding="async">
       <div><strong>Carnívoros</strong><p>Restaurante grill · Cereté, Córdoba</p></div>
     </div>
     <ul class="redes">
@@ -397,13 +398,13 @@ a,button{-webkit-tap-highlight-color:transparent}
 <div class="hoja" id="hojaHist" hidden>
   <div class="caja" role="dialog" aria-modal="true" aria-labelledby="thist">
     <div class="txt">
-      <img src="assets/logo.webp" alt="" loading="lazy">
+      <img src="assets/logo-120.webp" alt="" loading="lazy" decoding="async">
       <h2 id="thist">Nuestra historia</h2>
       <p>Carnívoros nació en 2017, en un momento muy difícil para nuestra familia. Jairo y su esposa necesitaban salir adelante y empezaron juntos, vendiendo postres hechos en casa.</p>
       <p>Con trabajo y constancia ese emprendimiento creció hasta ser el restaurante que hoy te recibe en el Barrio Venus, y los carritos que llevan nuestra comida a otras zonas de Cereté.</p>
       <a class="link" href="https://www.instagram.com/reels/Cg1yP5sgbV3/" target="_blank" rel="noopener">Ver el video en Instagram</a>
     </div>
-    <img class="foto" src="assets/historia.webp" alt="Jairo y su esposa, dueños de Carnívoros, en el salón del restaurante" loading="lazy">
+    <img class="foto" src="assets/historia.webp" alt="Jairo y su esposa, dueños de Carnívoros, en el salón del restaurante" loading="lazy" decoding="async">
     <button class="x" id="cerrarHist" type="button" aria-label="Cerrar nuestra historia"><svg class="ico" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 5l12 12M17 5L5 17"/></svg></button>
   </div>
 </div>
@@ -434,7 +435,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .campo input::placeholder{color:#8F7559}
 .campo input:focus{box-shadow:0 0 0 2px var(--caramelo)}
 .campo input.falta{background:#4A2A10}
-.campo .aviso{font-size:13px;font-weight:500;color:var(--ambar)}
+.campo .aviso{font-size:13px;font-weight:600;color:var(--ambar)}
 .enviar{margin-top:20px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;background:var(--lima);color:var(--negro);font:700 17px Archivo,sans-serif;text-decoration:none}
 .nota{margin:12px 0 0;text-align:center;font-size:13px;line-height:1.45;color:#B89B7A}
 @media (max-width:640px){
